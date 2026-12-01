@@ -1,72 +1,57 @@
+import { projects } from "@/data/projects";
+
 export default function Hero() {
   return (
     <section id="top" className="hero">
-      <div className="container hero-grid">
-        <div>
-          <span className="badge">
-            <span className="pulse" aria-hidden="true" />
-            Available for new projects
+      <div className="container">
+        <div className="hero-meta">
+          <span>Rald011, full-stack developer</span>
+          <span className="hero-meta-right">
+            <span>Davao, Philippines</span>
+            <span className="hero-status">
+              <span className="hero-status-mark" aria-hidden="true" />
+              Available for work
+            </span>
           </span>
-          <h1>
-            Hi, I&apos;m <span className="gradient-text">Rald011</span>.
-            <br />
-            I build for the web.
-          </h1>
-          <p className="hero-lede">
-            Full-stack developer crafting fast, accessible and delightful digital
-            experiences — from academic tools to cross-platform apps. I care about
-            clean architecture and interfaces that feel effortless.
-          </p>
-          <div className="hero-cta">
-            <a href="#projects" className="btn btn-primary">
-              View projects
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              Get in touch
-            </a>
-          </div>
-          <div className="hero-stats">
-            <div>
-              <div className="stat-value">4+</div>
-              <div className="stat-label">Shipped projects</div>
-            </div>
-            <div>
-              <div className="stat-value">Full-stack</div>
-              <div className="stat-label">Next.js &amp; mobile</div>
-            </div>
-            <div>
-              <div className="stat-value">Open</div>
-              <div className="stat-label">To collaboration</div>
-            </div>
-          </div>
         </div>
 
-        <div className="code-card" aria-hidden="true">
-          <div className="code-top">
-            <span className="dot" style={{ background: "#ff5f57" }} />
-            <span className="dot" style={{ background: "#febc2e" }} />
-            <span className="dot" style={{ background: "#28c840" }} />
-            <span className="code-file">developer.ts</span>
+        <div className="hero-main">
+          <div className="hero-lead">
+            <h1 className="hero-title">
+              <span>I build software</span>
+              <span>for the everyday.</span>
+            </h1>
+            <p className="hero-lede">
+              I&apos;m a full-stack developer in Davao. I build web and mobile tools
+              for local places, daily routines, and the people using them: clean code,
+              quick interfaces, nothing extra.
+            </p>
+            <div className="hero-cta">
+              <a href="#projects" className="btn btn-primary">
+                See the work
+              </a>
+              <a href="mailto:hello@rald011.dev" className="hero-link">
+                Email me
+              </a>
+            </div>
           </div>
-          <pre className="code-body">
-            <code>
-              <span className="c-com">{"// always shipping something"}</span>
-              {"\n"}
-              <span className="c-key">const</span> developer = {"{"}
-              {"\n  "}
-              <span className="c-prop">name</span>: <span className="c-str">&apos;Rald011&apos;</span>,
-              {"\n  "}
-              <span className="c-prop">role</span>: <span className="c-str">&apos;Full-Stack Developer&apos;</span>,
-              {"\n  "}
-              <span className="c-prop">stack</span>: [<span className="c-str">&apos;Next.js&apos;</span>, <span className="c-str">&apos;TypeScript&apos;</span>],
-              {"\n  "}
-              <span className="c-prop">focus</span>: <span className="c-str">&apos;clean UX&apos;</span>,
-              {"\n  "}
-              <span className="c-fn">build</span>: () =&gt; <span className="c-str">&apos;ship it&apos;</span>,
-              {"\n"}
-              {"}"};
-            </code>
-          </pre>
+
+          <aside className="hero-index" aria-label="Selected work">
+            <div className="hero-index-head">
+              <span>Selected work</span>
+              <a href="#projects">View all</a>
+            </div>
+            <ul className="hero-index-list">
+              {projects.map((project) => (
+                <li key={project.slug}>
+                  <a href={`#project-${project.slug}`}>
+                    <span className="hero-index-title">{project.title}</span>
+                    <span className="hero-index-category">{project.category}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </div>
     </section>

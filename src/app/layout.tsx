@@ -1,13 +1,27 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Archivo, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Rald011 — Full-Stack Developer",
   description:
-    "Rald011 is a full-stack developer building fast, accessible web apps with Next.js, TypeScript, and modern tooling.",
+    "Rald011 is a full-stack developer in Davao building web and mobile tools for everyday use.",
 };
 
 const themeScript = `
@@ -23,7 +37,12 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${archivo.variable} ${sourceSerif.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
