@@ -1,16 +1,17 @@
 import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
 
 export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="container">
         <div className="hero-meta">
-          <span>Rald011, full-stack developer</span>
+          <span>{profile.name}, Information Technology student</span>
           <span className="hero-meta-right">
-            <span>Davao, Philippines</span>
+            <span>{profile.city}</span>
             <span className="hero-status">
               <span className="hero-status-mark" aria-hidden="true" />
-              Available for work
+              {profile.availability}
             </span>
           </span>
         </div>
@@ -19,18 +20,27 @@ export default function Hero() {
           <div className="hero-lead">
             <h1 className="hero-title">
               <span>I build software</span>
-              <span>for the everyday.</span>
+              <span>for everyday use.</span>
             </h1>
             <p className="hero-lede">
-              I&apos;m a full-stack developer in Davao. I build web and mobile tools
-              for local places, daily routines, and the people using them: clean code,
-              quick interfaces, nothing extra.
+              I&apos;m a second-year Information Technology student in Davao City.
+              I work in Java, Kotlin, and JavaScript. I build Android apps, desktop
+              tools, and web projects around the person using them.
             </p>
             <div className="hero-cta">
               <a href="#projects" className="btn btn-primary">
                 See the work
               </a>
-              <a href="mailto:hello@rald011.dev" className="hero-link">
+              <a
+                href={profile.resume}
+                className="btn btn-ghost"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Resume
+                <span className="sr-only"> (PDF, opens in a new tab)</span>
+              </a>
+              <a href={`mailto:${profile.email}`} className="hero-link">
                 Email me
               </a>
             </div>
@@ -46,7 +56,9 @@ export default function Hero() {
                 <li key={project.slug}>
                   <a href={`#project-${project.slug}`}>
                     <span className="hero-index-title">{project.title}</span>
-                    <span className="hero-index-category">{project.category}</span>
+                    <span className="hero-index-category">
+                      {project.category}
+                    </span>
                   </a>
                 </li>
               ))}

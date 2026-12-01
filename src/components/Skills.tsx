@@ -1,50 +1,21 @@
-const groups = [
-  {
-    title: "Frontend",
-    icon: "🎨",
-    skills: ["React", "Next.js", "TypeScript", "HTML/CSS", "Tailwind CSS", "Framer Motion"],
-  },
-  {
-    title: "Backend & Data",
-    icon: "⚙️",
-    skills: ["Node.js", "REST APIs", "Supabase", "Firebase", "PostgreSQL", "Prisma"],
-  },
-  {
-    title: "Tools & Practices",
-    icon: "🛠️",
-    skills: ["Git & GitHub", "Figma", "Vercel", "Accessibility", "Responsive Design", "Testing"],
-  },
-];
+import { skills } from "@/data/skills";
 
 export default function Skills() {
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section skills">
       <div className="container">
-        <div className="section-head">
-          <span className="eyebrow">Toolbox</span>
-          <h2 className="section-title">Skills &amp; technologies</h2>
-          <p className="section-sub">
-            The stack I reach for when turning ideas into dependable, production-ready
-            interfaces.
-          </p>
+        <div className="skills-head">
+          <h2 className="skills-title">Skills</h2>
+          <p>The languages, frameworks, tools, and concepts I use in coursework and side projects.</p>
         </div>
-        <div className="skills-grid">
-          {groups.map((group) => (
-            <div key={group.title} className="skill-card">
-              <h3>
-                <span aria-hidden="true">{group.icon}</span>
-                {group.title}
-              </h3>
-              <div className="tags">
-                {group.skills.map((skill) => (
-                  <span key={skill} className="tag">
-                    {skill}
-                  </span>
-                ))}
-              </div>
+        <dl className="skills-list">
+          {skills.map((group) => (
+            <div key={group.group} className="skill-row">
+              <dt>{group.group}</dt>
+              <dd>{group.items.join(", ")}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

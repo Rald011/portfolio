@@ -1,33 +1,135 @@
-import ThemeToggle from "@/components/ThemeToggle";
+"use client";
 
-const links = [
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
+import { profile } from "@/data/profile";
+
+const sectionLinks = [
+  { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => {
+      if (mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const close = () => setOpen(false);
+
   return (
     <header className="nav">
       <nav className="container nav-inner" aria-label="Primary">
-        <a href="#top" className="brand">
-          <span className="brand-mark">R</span>
-          <span>Rald011</span>
+        <a href="#top" className="brand" onClick={close}>
+          <span className="brand-mark">JP</span>
+          <span>{profile.shortName}</span>
         </a>
+
         <div className="nav-links">
-          {links.map((link) => (
+          {sectionLinks.map((link) => (
             <a key={link.href} href={link.href} className="nav-link">
               {link.label}
             </a>
           ))}
+          <a
+            href={profile.resume}
+            className="nav-link"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Resume
+          </a>
         </div>
+
         <div className="nav-actions">
-          <a href="#contact" className="btn btn-primary" style={{ padding: "0.6rem 1.1rem" }}>
+          <a
+            href="#contact"
+            className="btn btn-primary nav-cta"
+            style={{ padding: "0.6rem 1.1rem" }}
+          >
             Let&apos;s talk
           </a>
-          <ThemeToggle />
+          <span className="nav-theme">
+            <ThemeToggle />
+          </span>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="icon-btn nav-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Menu size={20} aria-hidden="true" />
+            )}
+          </button>
         </div>
       </nav>
+
+      {open && (
+        <div id="mobile-menu" className="nav-mobile">
+          <nav className="container nav-mobile-inner" aria-label="Mobile">
+            {sectionLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="nav-mobile-link"
+                onClick={close}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={profile.resume}
+              className="nav-mobile-link"
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={close}
+            >
+              Resume (PDF)
+            </a>
+            <div className="nav-mobile-foot">
+              <ThemeToggle />
+              <a href="#contact" className="btn btn-primary" onClick={close}>
+                Let&apos;s talk
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -9,11 +9,12 @@ export default function Projects() {
           <h2 className="projects-title">Selected work</h2>
           <div className="projects-intro">
             <p>
-              A set of shipped projects for local places, daily routines, and the
-              people using them.
+              A mix of Android apps, web tools, and coursework, each built around
+              the person using it.
             </p>
             <span className="projects-count">
-              {projects.length} projects, all built and maintained.
+              {projects.length} projects, with code and screenshots where
+              available.
             </span>
           </div>
         </div>

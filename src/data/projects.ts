@@ -1,47 +1,160 @@
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   slug: string;
   title: string;
   category: string;
   description: string;
-  tags: string[];
-  href: string;
+  stack: string[];
+  year?: string;
+  status?: string;
+  context?: string;
+  repo?: string;
+  demo?: string;
+  paper?: string;
+  embed?: string;
+  about?: string[];
+  features?: string[];
+  design?: string[];
+  images?: ProjectImage[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "andan-davao",
-    title: "Andan-Davao",
-    category: "Local discovery",
+    slug: "andam-davao",
+    title: "Andam Davao",
+    category: "Disaster preparedness",
+    year: "2026",
+    status: "In development",
+    context: "Android app, forked from daku48/Andam-Davao",
     description:
-      "A guide to the food, culture, and hidden corners of Davao, built to load fast and read well on a phone.",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    href: "https://github.com/Rald011/Andan-Davao",
-  },
-  {
-    slug: "connectapp",
-    title: "connectapp",
-    category: "Realtime messaging",
-    description:
-      "A real-time chat app with sign-in, presence, and threads that stay in sync across devices.",
-    tags: ["React", "Firebase", "Realtime"],
-    href: "https://github.com/Rald011/connectapp",
+      "A disaster preparedness and evacuation assistance app for Davao City, built for Android with Kotlin and Jetpack Compose.",
+    stack: ["Kotlin", "Jetpack Compose", "Android"],
+    repo: "https://github.com/Rald011/Andam-Davao",
+    about: [
+      "Andam Davao helps residents prepare for disasters and find evacuation centers. Its tagline is 'Be Ready. Be Safe. Be Andam.'",
+      "Unit tests cover the core logic: center sorting, time handling, location, weather parsing, and JSON storage. The app is still in development, and a pilot with local disaster management offices is planned before any public release.",
+    ],
+    features: [
+      "An evacuation center directory and map, with Open, Full, Closed, and Unknown status",
+      "Nearest-first sorting with distance, when location permission is granted",
+      "Public announcements and alerts",
+      "Live Davao weather from Open-Meteo, which needs no API key",
+      "Emergency hotlines you can tap to dial, and preparedness guides that work offline",
+      "An offline cache that shows the last good data, with a 'saved data' banner, when there is no network",
+    ],
   },
   {
     slug: "focusmode",
     title: "FocusMode",
     category: "Productivity",
+    year: "2026",
+    context: "Group project for HCI 101, May 2026",
     description:
-      "A focus timer that blocks distractions and tracks streaks, with a dashboard that stays out of the way.",
-    tags: ["React", "Pomodoro", "UX"],
-    href: "https://github.com/Rald011/FocusMode",
+      "A single-screen Pomodoro dashboard for students, built with HTML, CSS, and JavaScript.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/Rald011/FocusMode",
+    paper: "/papers/FocusMode_HCI101.pdf",
+    demo: "https://focusmode-rho.vercel.app/",
+    embed: "https://focusmode-rho.vercel.app/",
+    images: [
+      {
+        src: "/projects/focusmode/timer.webp",
+        alt: "FocusMode on a phone, showing the 25:00 focus timer with Reset, Start, and Skip buttons",
+        caption: "Timer",
+        width: 600,
+        height: 1290,
+      },
+      {
+        src: "/projects/focusmode/ambient.webp",
+        alt: "FocusMode scrolled down, showing the task list, session streak, ambient sound choices, durations, and today's stats",
+        caption: "Tasks, sounds, and stats",
+        width: 600,
+        height: 1273,
+      },
+    ],
+    about: [
+      "Students struggle to concentrate with constant phone alerts and cluttered productivity tools. FocusMode keeps a timer, a task list, and background sound on one screen, so there is no switching between apps.",
+      "It was a group project for Human and Computer Interaction 101 at Holy Cross of Davao College, completed in May 2026 by a team of five. The paper covers the problem, objectives, proposed solution, and interface designs.",
+    ],
+    features: [
+      "A focus timer with three stages: focus, 25 minutes by default; short break, 5 minutes; and long break, 15 minutes. The lengths can be adjusted, and the timer moves from one stage to the next on its own.",
+      "A task checklist beside the timer, so study goals are logged without leaving the screen",
+      "Four background sounds generated in the browser with the Web Audio API, so there are no audio files to download: lo-fi, rain, white noise, and fire crackle",
+      "Daily stats for sessions, tasks, and minutes, plus a streak indicator",
+      "A clock and a rotating motivational quote at the top of the screen",
+      "Saves progress in the browser, so it survives a refresh, with no install or login",
+    ],
+    design: [
+      "Everything fits on one screen. No dropdowns or sidebars compete for attention.",
+      "Only a few controls, kept large and within easy reach, following Fitts' Law: reset, start or pause, and skip",
+      "Few choices at each step, following Hick's Law, to make starting a session easier",
+      "Immediate feedback for every action, based on Norman's action and feedback model",
+      "Flat, low-key colors and plain buttons, based on cognitive load theory and Nielsen's usability heuristics",
+    ],
+  },
+  {
+    slug: "connectapp",
+    title: "connectapp",
+    category: "Campus social",
+    description:
+      "An Android campus social app with Firebase sign-in and a home feed of posts and trending hashtags, built in Java and Kotlin.",
+    stack: ["Java", "Kotlin", "Firebase", "Android"],
+    repo: "https://github.com/Rald011/connectapp",
+    features: [
+      "Email and password sign-in and sign-up with Firebase Authentication",
+      "A home feed of posts with a row of trending hashtags",
+      "Post cards with Like, Comment, and Share actions",
+      "Bottom navigation for Home, Search, Alerts, and Profile",
+    ],
+    images: [
+      {
+        src: "/projects/connectapp/login.webp",
+        alt: "The Connect login screen, with email and password fields and Log In and Create Account buttons",
+        caption: "Login",
+        width: 600,
+        height: 955,
+      },
+      {
+        src: "/projects/connectapp/feed.webp",
+        alt: "The Connect home feed, with a row of trending hashtags, two posts, and a bottom navigation bar",
+        caption: "Home feed",
+        width: 600,
+        height: 1295,
+      },
+    ],
+  },
+  {
+    slug: "focvs",
+    title: "Focvs",
+    category: "Interface design",
+    year: "2026",
+    description:
+      "A mockup of a productivity app, designed to practice interface layout and flow.",
+    stack: ["User interface and user experience design"],
   },
   {
     slug: "student-card-app",
     title: "student-card-app",
-    category: "Campus tool",
+    category: "React practice",
     description:
-      "A digital student ID with QR check-in, offline records, and an admin panel for verifying students.",
-    tags: ["Next.js", "Supabase", "QR"],
-    href: "https://github.com/Rald011/student-card-app",
+      "A small Next.js practice project: a student card component with React state, styled with Tailwind CSS.",
+    stack: ["Next.js", "React", "Tailwind CSS"],
+    repo: "https://github.com/Rald011/student-card-app",
+  },
+  {
+    slug: "logo-making",
+    title: "Logo-making",
+    category: "C++ exercise",
+    description:
+      "A C++ program that prints a diamond logo inside a box in the console.",
+    stack: ["C++"],
+    repo: "https://github.com/Rald011/Logo-making",
   },
 ];

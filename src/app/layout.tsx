@@ -19,9 +19,9 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Rald011 — Full-Stack Developer",
+  title: "Jerald James Patiag, Information Technology Student and Developer",
   description:
-    "Rald011 is a full-stack developer in Davao building web and mobile tools for everyday use.",
+    "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android, desktop, and web projects.",
 };
 
 const themeScript = `
