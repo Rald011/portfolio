@@ -1,9 +1,26 @@
+import { Fragment, type CSSProperties } from "react";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
+import CursorGlow from "@/components/CursorGlow";
+import Magnetic from "@/components/Magnetic";
+
+const title = "I build software for everyday use.";
+
+let letterIndex = 0;
+const titleLines = ["I build software", "for everyday use."].map((line) =>
+  line.split(" ").map((word) =>
+    word.split("").map((char) => {
+      const delay = 120 + letterIndex * 18;
+      letterIndex += 1;
+      return { char, delay };
+    }),
+  ),
+);
 
 export default function Hero() {
   return (
     <section id="top" className="hero">
+      <CursorGlow />
       <div className="container">
         <div className="hero-meta">
           <div className="hero-meta-inner">
@@ -20,13 +37,32 @@ export default function Hero() {
 
         <div className="hero-main">
           <div className="hero-lead">
-            <h1 className="hero-title">
-              <span className="hero-line">
-                <span className="hero-line-inner">I build software</span>
-              </span>
-              <span className="hero-line">
-                <span className="hero-line-inner">for everyday use.</span>
-              </span>
+            <h1 className="hero-title" aria-label={title}>
+              {titleLines.map((words, lineIndex) => (
+                <span className="hero-line" key={lineIndex} aria-hidden="true">
+                  {words.map((letters, wordIndex) => (
+                    <Fragment key={wordIndex}>
+                      <span className="hero-word">
+                        {letters.map((letter, letterIndex) => (
+                          <span className="hero-letter-mask" key={letterIndex}>
+                            <span
+                              className="hero-letter"
+                              style={
+                                {
+                                  "--d": `${letter.delay}ms`,
+                                } as CSSProperties
+                              }
+                            >
+                              {letter.char}
+                            </span>
+                          </span>
+                        ))}
+                      </span>
+                      {wordIndex < words.length - 1 ? " " : null}
+                    </Fragment>
+                  ))}
+                </span>
+              ))}
             </h1>
             <p className="hero-lede">
               <span className="hero-lede-inner">
@@ -36,21 +72,27 @@ export default function Hero() {
               </span>
             </p>
             <div className="hero-cta">
-              <a href="#projects" className="btn btn-primary">
-                See the work
-              </a>
-              <a
-                href={profile.resume}
-                className="btn btn-ghost resume-link"
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                Resume
-                <span className="sr-only"> (PDF, opens in a new tab)</span>
-              </a>
-              <a href={`mailto:${profile.email}`} className="hero-link">
-                Email me
-              </a>
+              <Magnetic>
+                <a href="#projects" className="btn btn-primary">
+                  See the work
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={profile.resume}
+                  className="btn btn-ghost resume-link"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Resume
+                  <span className="sr-only"> (PDF, opens in a new tab)</span>
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a href={`mailto:${profile.email}`} className="hero-link">
+                  Email me
+                </a>
+              </Magnetic>
             </div>
           </div>
 

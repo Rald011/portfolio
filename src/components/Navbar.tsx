@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import Magnetic from "@/components/Magnetic";
 import { profile } from "@/data/profile";
 
 const sectionLinks = [
@@ -14,7 +15,50 @@ const sectionLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  useEffect(() => {
+    const sections = sectionLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((section): section is Element => section !== null);
+
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (!visible.length) return;
+        visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        setActive(`#${visible[0].target.id}`);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const indicator = indicatorRef.current;
+    if (!indicator) return;
+
+    const update = () => {
+      const link = active ? linkRefs.current[active] : null;
+      if (!link) {
+        indicator.style.opacity = "0";
+        return;
+      }
+      indicator.style.opacity = "1";
+      indicator.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+    };
+
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [active]);
 
   useEffect(() => {
     if (!open) return;
@@ -56,7 +100,14 @@ export default function Navbar() {
 
         <div className="nav-links">
           {sectionLinks.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link">
+            <a
+              key={link.href}
+              href={link.href}
+              ref={(node) => {
+                linkRefs.current[link.href] = node;
+              }}
+              className={`nav-link${active === link.href ? " is-active" : ""}`}
+            >
               {link.label}
             </a>
           ))}
@@ -68,16 +119,23 @@ export default function Navbar() {
           >
             Resume
           </a>
+          <span
+            ref={indicatorRef}
+            className="nav-indicator"
+            aria-hidden="true"
+          />
         </div>
 
         <div className="nav-actions">
-          <a
-            href="#contact"
-            className="btn btn-primary nav-cta"
-            style={{ padding: "0.6rem 1.1rem" }}
-          >
-            Let&apos;s talk
-          </a>
+          <Magnetic>
+            <a
+              href="#contact"
+              className="btn btn-primary nav-cta"
+              style={{ padding: "0.6rem 1.1rem" }}
+            >
+              Let&apos;s talk
+            </a>
+          </Magnetic>
           <span className="nav-theme">
             <ThemeToggle />
           </span>

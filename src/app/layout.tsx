@@ -25,6 +25,19 @@ export const metadata: Metadata = {
     "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android and web projects.",
 };
 
+const bootScript = `
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    if (!sessionStorage.getItem("intro-played")) {
+      root.setAttribute("data-intro", "1");
+      sessionStorage.setItem("intro-played", "1");
+    }
+  } catch (e) {}
+})();
+`;
+
 const themeScript = `
 (function () {
   try {
@@ -45,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${archivo.variable} ${sourceSerif.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

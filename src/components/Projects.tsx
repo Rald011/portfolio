@@ -1,13 +1,18 @@
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
+import CursorGlow from "@/components/CursorGlow";
+import MaskText from "@/components/MaskText";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
     <section id="projects" className="section projects">
+      <CursorGlow />
       <div className="container">
         <div className="projects-head">
-          <h2 className="projects-title">Selected work</h2>
+          <h2 className="projects-title">
+            <MaskText text="Selected work" />
+          </h2>
           <div className="projects-intro">
             <p>
               A mix of Android apps and web tools, each built around the person

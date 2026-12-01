@@ -1,3 +1,4 @@
+import MaskText from "@/components/MaskText";
 import { profile } from "@/data/profile";
 
 export default function About() {
@@ -5,7 +6,9 @@ export default function About() {
     <section id="about" className="section about">
       <div className="container">
         <div className="about-grid">
-          <h2 className="about-title">About</h2>
+          <h2 className="about-title">
+            <MaskText text="About" />
+          </h2>
           <div className="about-body">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
