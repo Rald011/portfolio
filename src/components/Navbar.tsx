@@ -94,7 +94,9 @@ export default function Navbar() {
     <header className="nav">
       <nav className="container nav-inner" aria-label="Primary">
         <a href="#top" className="brand" onClick={close}>
-          <span className="brand-mark">JP</span>
+          <span className="brand-mark" aria-hidden="true">
+            JP
+          </span>
           <span>{profile.shortName}</span>
         </a>
 
@@ -107,6 +109,7 @@ export default function Navbar() {
                 linkRefs.current[link.href] = node;
               }}
               className={`nav-link${active === link.href ? " is-active" : ""}`}
+              aria-current={active === link.href ? "location" : undefined}
             >
               {link.label}
             </a>
@@ -168,6 +171,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className="nav-mobile-link"
+              aria-current={active === link.href ? "location" : undefined}
               onClick={close}
             >
               {link.label}

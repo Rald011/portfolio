@@ -56,7 +56,7 @@ export default function ProjectCard({
               alt={shot.alt}
               width={shot.width}
               height={shot.height}
-              sizes="(min-width: 900px) 150px, 45vw"
+              sizes="(min-width: 900px) 150px, (min-width: 640px) 132px, 160px"
             />
           </figure>
         )}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Archivo, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -15,14 +15,37 @@ const archivo = Archivo({
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-serif",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
+const siteTitle =
+  "Jerald James Patiag, Information Technology Student and Developer";
+const siteDescription =
+  "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android and web projects.";
+
 export const metadata: Metadata = {
-  title: "Jerald James Patiag, Information Technology Student and Developer",
-  description:
-    "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android and web projects.",
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    locale: "en_PH",
+    siteName: "Jerald James Patiag",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e7ebe2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1714" },
+  ],
 };
 
 const bootScript = `
@@ -62,9 +85,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <ScrollEffects />
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

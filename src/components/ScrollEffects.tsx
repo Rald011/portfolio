@@ -16,7 +16,7 @@ export default function ScrollEffects() {
       const progress = max > 0 ? Math.min(top / max, 1) : 0;
 
       if (barRef.current) {
-        barRef.current.style.width = `${progress * 100}%`;
+        barRef.current.style.transform = `scaleX(${progress})`;
       }
 
       root.classList.toggle("is-scrolled", top > 24);

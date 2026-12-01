@@ -1,4 +1,5 @@
 import MaskText from "@/components/MaskText";
+import SkillsMarquee from "@/components/SkillsMarquee";
 import { skills } from "@/data/skills";
 
 const itemStart = (groupIndex: number) =>
@@ -18,15 +19,7 @@ export default function Skills() {
           </h2>
           <p>The languages, frameworks, tools, and concepts I use in side projects.</p>
         </div>
-        <div className="skills-marquee" aria-hidden="true">
-          <div className="skills-marquee-track">
-            {[...marqueeItems, ...marqueeItems].map((item, index) => (
-              <span className="skills-marquee-item" key={`${item}-${index}`}>
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
+        <SkillsMarquee items={marqueeItems} />
         <dl className="skills-list">
           {skills.map((group, groupIndex) => (
             <div key={group.group} className="skill-row">
