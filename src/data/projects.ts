@@ -49,6 +49,36 @@ export const projects: Project[] = [
       "Emergency hotlines you can tap to dial, and preparedness guides that work offline",
       "An offline cache that shows the last good data, with a 'saved data' banner, when there is no network",
     ],
+    images: [
+      {
+        src: "/projects/andam-davao/centers.webp",
+        alt: "Andam Davao's evacuation centers list, with a search field, status filters, and center cards showing capacity and verification time",
+        caption: "Evacuation centers",
+        width: 800,
+        height: 1805,
+      },
+      {
+        src: "/projects/andam-davao/map.webp",
+        alt: "The evacuation map, with a search field and colored center pins over a Davao City street map",
+        caption: "Map",
+        width: 800,
+        height: 1805,
+      },
+      {
+        src: "/projects/andam-davao/legend.webp",
+        alt: "The map legend, listing open, full, closed, and unknown center colors over the map",
+        caption: "Map legend",
+        width: 800,
+        height: 1805,
+      },
+      {
+        src: "/projects/andam-davao/home.webp",
+        alt: "The Andam Davao home screen, with Davao weather, a search field, and shortcuts to the map, centers, hotlines, and preparedness guide",
+        caption: "Home",
+        width: 800,
+        height: 1805,
+      },
+    ],
   },
   {
     slug: "focusmode",
