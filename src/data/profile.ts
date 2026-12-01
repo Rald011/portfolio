@@ -36,7 +36,7 @@ export const profile = {
     { label: "Based in", value: "Davao City, Philippines" },
   ],
   about: [
-    "I'm a second-year Information Technology student in Davao City. I work in Java, Kotlin, and JavaScript. So far I have built Android apps, desktop apps in Java Swing, and web projects, including a Pomodoro app for my human-computer interaction class.",
+    "I'm a second-year Information Technology student in Davao City. I work in Java, Kotlin, and JavaScript. So far I have built Android apps and web projects, including a Pomodoro app for my human-computer interaction class.",
     "I like projects where the person using them matters as much as the code.",
   ],
   email: "jeraldjamespatiag18@gmail.com",

@@ -160,31 +160,4 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    slug: "focvs",
-    title: "Focvs",
-    category: "Interface design",
-    year: "2026",
-    description:
-      "A mockup of a productivity app, designed to practice interface layout and flow.",
-    stack: ["User interface and user experience design"],
-  },
-  {
-    slug: "student-card-app",
-    title: "student-card-app",
-    category: "React practice",
-    description:
-      "A small Next.js practice project: a student card component with React state, styled with Tailwind CSS.",
-    stack: ["Next.js", "React", "Tailwind CSS"],
-    repo: "https://github.com/Rald011/student-card-app",
-  },
-  {
-    slug: "logo-making",
-    title: "Logo-making",
-    category: "C++ exercise",
-    description:
-      "A C++ program that prints a diamond logo inside a box in the console.",
-    stack: ["C++"],
-    repo: "https://github.com/Rald011/Logo-making",
-  },
 ];
