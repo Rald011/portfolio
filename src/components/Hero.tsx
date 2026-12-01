@@ -6,26 +6,34 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container">
         <div className="hero-meta">
-          <span>{profile.name}, Information Technology student</span>
-          <span className="hero-meta-right">
-            <span>{profile.city}</span>
-            <span className="hero-status">
-              <span className="hero-status-mark" aria-hidden="true" />
-              {profile.availability}
+          <div className="hero-meta-inner">
+            <span>{profile.name}, Information Technology student</span>
+            <span className="hero-meta-right">
+              <span>{profile.city}</span>
+              <span className="hero-status">
+                <span className="hero-status-mark" aria-hidden="true" />
+                {profile.availability}
+              </span>
             </span>
-          </span>
+          </div>
         </div>
 
         <div className="hero-main">
           <div className="hero-lead">
             <h1 className="hero-title">
-              <span>I build software</span>
-              <span>for everyday use.</span>
+              <span className="hero-line">
+                <span className="hero-line-inner">I build software</span>
+              </span>
+              <span className="hero-line">
+                <span className="hero-line-inner">for everyday use.</span>
+              </span>
             </h1>
             <p className="hero-lede">
-              I&apos;m a second-year Information Technology student in Davao City.
-              I work in Java, Kotlin, and JavaScript. I build Android apps and web
-              projects around the person using them.
+              <span className="hero-lede-inner">
+                I&apos;m a second-year Information Technology student in Davao
+                City. I work in Java, Kotlin, and JavaScript. I build Android apps
+                and web projects around the person using them.
+              </span>
             </p>
             <div className="hero-cta">
               <a href="#projects" className="btn btn-primary">

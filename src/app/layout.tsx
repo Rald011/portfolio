@@ -4,6 +4,7 @@ import { Archivo, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollEffects from "@/components/ScrollEffects";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <ScrollEffects />
         <Navbar />
         <main>{children}</main>
         <Footer />

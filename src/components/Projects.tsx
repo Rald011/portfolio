@@ -21,7 +21,7 @@ export default function Projects() {
         </div>
         <div className="project-list">
           {projects.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 60}>
+            <Reveal key={project.slug} delay={index * 110}>
               <ProjectCard {...project} />
             </Reveal>
           ))}
