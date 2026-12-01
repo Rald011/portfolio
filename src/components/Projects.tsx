@@ -10,8 +10,8 @@ export default function Projects() {
           <h2 className="projects-title">Selected work</h2>
           <div className="projects-intro">
             <p>
-              A mix of Android apps, web tools, and coursework, each built around
-              the person using it.
+              A mix of Android apps and web tools, each built around the person
+              using it.
             </p>
             <span className="projects-count">
               {projects.length} projects, with code and screenshots where

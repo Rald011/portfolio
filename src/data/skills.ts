@@ -20,13 +20,4 @@ export const skills: SkillGroup[] = [
     group: "Concepts",
     items: ["Unit testing", "User interface and user experience design", "Usability heuristics"],
   },
-  {
-    group: "Coursework",
-    items: [
-      "Data structures and algorithms",
-      "Discrete mathematics",
-      "Human-computer interaction",
-      "Probability and statistics",
-    ],
-  },
 ];
