@@ -1,4 +1,5 @@
 import ProjectCard from "@/components/ProjectCard";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
@@ -19,8 +20,10 @@ export default function Projects() {
           </div>
         </div>
         <div className="project-list">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} {...project} />
+          {projects.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 60}>
+              <ProjectCard {...project} />
+            </Reveal>
           ))}
         </div>
       </div>

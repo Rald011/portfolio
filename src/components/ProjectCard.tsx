@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import ProjectDetails from "@/components/ProjectDetails";
 
 export default function ProjectCard({
   slug,
@@ -13,9 +14,12 @@ export default function ProjectCard({
   demo,
   paper,
   images,
+  about,
+  features,
 }: Project) {
   const shot = images?.[0];
   const primaryHref = repo ?? demo;
+  const hasDetails = Boolean(about?.length || features?.length);
 
   const links = [
     demo ? { label: "Live demo", href: demo } : null,
@@ -88,6 +92,8 @@ export default function ProjectCard({
           </div>
         )}
       </div>
+
+      {hasDetails && <ProjectDetails about={about} features={features} />}
     </article>
   );
 }

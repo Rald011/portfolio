@@ -33,7 +33,7 @@ export default function Hero() {
               </a>
               <a
                 href={profile.resume}
-                className="btn btn-ghost"
+                className="btn btn-ghost resume-link"
                 target="_blank"
                 rel="noreferrer noopener"
               >
