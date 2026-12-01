@@ -18,7 +18,7 @@ export default function Contact() {
               href={profile.resume}
               target="_blank"
               rel="noreferrer noopener"
-              className="btn btn-ghost"
+              className="btn btn-ghost resume-link"
             >
               Resume (PDF)
             </a>

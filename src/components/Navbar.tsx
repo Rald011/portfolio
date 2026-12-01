@@ -99,37 +99,39 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {open && (
-        <div id="mobile-menu" className="nav-mobile">
-          <nav className="container nav-mobile-inner" aria-label="Mobile">
-            {sectionLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="nav-mobile-link"
-                onClick={close}
-              >
-                {link.label}
-              </a>
-            ))}
+      <div
+        id="mobile-menu"
+        className={`nav-mobile${open ? " is-open" : ""}`}
+        aria-hidden={!open}
+      >
+        <nav className="container nav-mobile-inner" aria-label="Mobile">
+          {sectionLinks.map((link) => (
             <a
-              href={profile.resume}
+              key={link.href}
+              href={link.href}
               className="nav-mobile-link"
-              target="_blank"
-              rel="noreferrer noopener"
               onClick={close}
             >
-              Resume (PDF)
+              {link.label}
             </a>
-            <div className="nav-mobile-foot">
-              <ThemeToggle />
-              <a href="#contact" className="btn btn-primary" onClick={close}>
-                Let&apos;s talk
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
+          ))}
+          <a
+            href={profile.resume}
+            className="nav-mobile-link"
+            target="_blank"
+            rel="noreferrer noopener"
+            onClick={close}
+          >
+            Resume (PDF)
+          </a>
+          <div className="nav-mobile-foot">
+            <ThemeToggle />
+            <a href="#contact" className="btn btn-primary" onClick={close}>
+              Let&apos;s talk
+            </a>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }
