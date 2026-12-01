@@ -21,7 +21,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   title: "Jerald James Patiag, Information Technology Student and Developer",
   description:
-    "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android, desktop, and web projects.",
+    "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android and web projects.",
 };
 
 const themeScript = `

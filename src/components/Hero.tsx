@@ -24,8 +24,8 @@ export default function Hero() {
             </h1>
             <p className="hero-lede">
               I&apos;m a second-year Information Technology student in Davao City.
-              I work in Java, Kotlin, and JavaScript. I build Android apps, desktop
-              tools, and web projects around the person using them.
+              I work in Java, Kotlin, and JavaScript. I build Android apps and web
+              projects around the person using them.
             </p>
             <div className="hero-cta">
               <a href="#projects" className="btn btn-primary">
