@@ -24,8 +24,12 @@ const siteDescription =
   "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android and web projects.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://patiag.vercel.app"),
   title: siteTitle,
   description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_PH",
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
     description: siteDescription,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
   },
