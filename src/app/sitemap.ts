@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://patiag.vercel.app",
-      lastModified: new Date(),
+      url: siteUrl,
       priority: 1,
     },
   ];

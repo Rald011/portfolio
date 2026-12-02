@@ -18,10 +18,8 @@ export type Project = {
   repo?: string;
   demo?: string;
   paper?: string;
-  embed?: string;
   about?: string[];
   features?: string[];
-  design?: string[];
   images?: ProjectImage[];
 };
 
@@ -93,7 +91,6 @@ export const projects: Project[] = [
     repo: "https://github.com/Rald011/FocusMode",
     paper: "/papers/FocusMode_HCI101.pdf",
     demo: "https://focusmode-rho.vercel.app/",
-    embed: "https://focusmode-rho.vercel.app/",
     images: [
       {
         src: "/projects/focusmode/timer.webp",
@@ -121,13 +118,6 @@ export const projects: Project[] = [
       "Daily stats for sessions, tasks, and minutes, plus a streak indicator",
       "A clock and a rotating motivational quote at the top of the screen",
       "Saves progress in the browser, so it survives a refresh, with no install or login",
-    ],
-    design: [
-      "Everything fits on one screen. No dropdowns or sidebars compete for attention.",
-      "Only a few controls, kept large and within easy reach, following Fitts' Law: reset, start or pause, and skip",
-      "Few choices at each step, following Hick's Law, to make starting a session easier",
-      "Immediate feedback for every action, based on Norman's action and feedback model",
-      "Flat, low-key colors and plain buttons, based on cognitive load theory and Nielsen's usability heuristics",
     ],
   },
   {

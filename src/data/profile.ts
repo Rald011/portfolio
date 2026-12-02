@@ -3,14 +3,7 @@ export type ProfileLink = {
   href: string;
 };
 
-export type ProfileShot = {
-  slug: string;
-  title: string;
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
+export const siteUrl = "https://patiag.vercel.app";
 
 export const github: ProfileLink = {
   label: "GitHub",
@@ -41,30 +34,4 @@ export const profile = {
   ],
   email: "jeraldjamespatiag18@gmail.com",
   resume: "/resume.pdf",
-  heroShots: [
-    {
-      slug: "connectapp",
-      title: "connectapp",
-      src: "/projects/connectapp/feed.webp",
-      alt: "The Connect home feed, with a row of trending hashtags and two posts",
-      width: 600,
-      height: 1295,
-    },
-    {
-      slug: "focusmode",
-      title: "FocusMode",
-      src: "/projects/focusmode/timer.webp",
-      alt: "FocusMode showing a 25:00 focus timer with Reset, Start, and Skip buttons",
-      width: 600,
-      height: 1290,
-    },
-    {
-      slug: "connectapp",
-      title: "connectapp",
-      src: "/projects/connectapp/login.webp",
-      alt: "The Connect login screen, with email and password fields",
-      width: 600,
-      height: 955,
-    },
-  ] satisfies ProfileShot[],
 };

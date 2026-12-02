@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollEffects from "@/components/ScrollEffects";
+import { siteUrl } from "@/data/profile";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -24,7 +25,7 @@ const siteDescription =
   "Portfolio of Jerald James Patiag, an Information Technology student in Davao City who builds Android and web projects.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://patiag.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
   alternates: {

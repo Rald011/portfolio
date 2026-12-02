@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
+import ThemeToggle, { type Theme } from "@/components/ThemeToggle";
 import Magnetic from "@/components/Magnetic";
 import { profile } from "@/data/profile";
 
@@ -16,9 +16,20 @@ const sectionLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [theme, setTheme] = useState<Theme>("light");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
+  const mobileRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  useEffect(() => {
+    const current = document.documentElement.getAttribute("data-theme");
+    setTheme(current === "dark" ? "dark" : "light");
+  }, []);
+
+  useEffect(() => {
+    if (mobileRef.current) mobileRef.current.inert = !open;
+  }, [open]);
 
   useEffect(() => {
     const sections = sectionLinks
@@ -90,6 +101,17 @@ export default function Navbar() {
 
   const close = () => setOpen(false);
 
+  const toggleTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
   return (
     <header className="nav">
       <nav className="container nav-inner" aria-label="Primary">
@@ -140,7 +162,7 @@ export default function Navbar() {
             </a>
           </Magnetic>
           <span className="nav-theme">
-            <ThemeToggle />
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </span>
           <button
             ref={toggleRef}
@@ -162,6 +184,7 @@ export default function Navbar() {
 
       <div
         id="mobile-menu"
+        ref={mobileRef}
         className={`nav-mobile${open ? " is-open" : ""}`}
         aria-hidden={!open}
       >
@@ -187,7 +210,7 @@ export default function Navbar() {
             Resume (PDF)
           </a>
           <div className="nav-mobile-foot">
-            <ThemeToggle />
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a href="#contact" className="btn btn-primary" onClick={close}>
               Let&apos;s talk
             </a>
