@@ -8,10 +8,10 @@ Live: https://patiag.vercel.app
 
 ## Stack
 
-- Next.js 14.2.5
-- React 18.3.1
+- Next.js 16.5.0
+- React 19.2.9
 - TypeScript 5.5.4
-- ESLint 8.57.0 with eslint-config-next 14.2.5
+- ESLint 9.39.5 with eslint-config-next 16.5.0
 
 ## Project structure
 
