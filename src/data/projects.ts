@@ -20,6 +20,7 @@ export type Project = {
   repo?: string;
   demo?: string;
   paper?: string;
+  links?: { label: string; href: string }[];
   about?: string[];
   features?: string[];
   images?: ProjectImage[];
@@ -34,13 +35,20 @@ export const projects: Project[] = [
     status: "In development",
     context: "Android app, forked from daku48/Andam-Davao",
     description:
-      "A disaster preparedness and evacuation assistance app for Davao City, built for Android with Kotlin and Jetpack Compose. It includes a live evacuation-center map on OpenStreetMap, Firestore-backed statuses, push alerts, and an offline cache.",
+      "An Android disaster preparedness app for Davao City, built with Kotlin and Jetpack Compose. Residents sign in with email or Google, find evacuation centers on an OpenStreetMap map with live Firestore status, save personal emergency contacts, and get push alerts. It shows cached data when offline.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "OpenStreetMap", "Android"],
     repo: "https://github.com/Rald011/Andam-Davao",
+    links: [
+      {
+        label: "Latest release",
+        href: "https://github.com/Rald011/Andam-Davao/releases/latest",
+      },
+    ],
     about: [
       "Andam Davao helps residents prepare for disasters and find evacuation centers. Its tagline is 'Be Ready. Be Safe. Be Andam.'",
-      "Unit tests cover the core logic: center sorting, time handling, location, weather parsing, and JSON storage. The app is still in development, and a pilot with local disaster management offices is planned before any public release.",
-      "I built the offline cache and shared ViewModel, moved the map to OpenStreetMap, added push notification support, and fixed data and navigation bugs so every screen shows real data instead of sample data. I also added unit tests and a GitHub Actions workflow.",
+      "Unit tests cover the core logic: center sorting, time handling, location, weather parsing, and JSON storage. CI runs the tests, lint, and a debug APK build.",
+      "Statuses are live from Firestore, but evacuation center and announcement data is sample data, not DRRMO-verified, and a pilot with local disaster management offices is planned before any public release.",
+      "This is a fork, and I wrote most of its commits. I built the offline cache and shared ViewModel, moved the map to OpenStreetMap, added push notification support, and wrote the unit tests and the GitHub Actions workflow. In v1.4.0 I added required sign-in with email and Google, a My Emergency Contacts screen synced to the user's account (Firebase Realtime Database), per-account favorites, a collapsed map legend, and a camera that fits all centers on open. I also did a hardening pass: accessibility (48dp touch targets, tab and toggle semantics, status labels, saveable filters), performance (diffed map markers, memoized list state, gated background polling), moving UI strings into resources, Firebase security rules tests, a release CI build, and fixes for lifecycle handling, time parsing, URL allowlisting, phone normalization, and XSS.",
     ],
     features: [
       "Evacuation center map and directory, with live Open, Full, Closed, and Unknown status from Firebase Firestore",
@@ -49,6 +57,9 @@ export const projects: Project[] = [
       "Live Davao weather, tap-to-dial emergency hotlines, and preparedness guides that work offline",
       "Real distances with nearest-first sorting, plus status-colored map markers",
       "An offline cache that shows the last good data, with a 'saved data' banner and Retry, when there is no network",
+      "Required sign-in with email or Google",
+      "My Emergency Contacts: add, edit, and delete, synced to the account",
+      "Map legend starts collapsed, and the camera fits all evacuation centers on open",
     ],
     images: [
       {
@@ -78,6 +89,41 @@ export const projects: Project[] = [
         caption: "Home",
         width: 800,
         height: 1805,
+      },
+      {
+        src: "/projects/andam-davao/v140-103649.webp",
+        alt: "The Andam Davao sign-in screen, with email and password fields, Sign in and Create account tabs, and a Continue with Google button",
+        caption: "Sign in",
+        width: 720,
+        height: 1624,
+      },
+      {
+        src: "/projects/andam-davao/v140-103757.webp",
+        alt: "The My Emergency Contacts screen, showing saved contacts with call and delete actions and an add button",
+        caption: "Emergency contacts",
+        width: 720,
+        height: 1624,
+      },
+      {
+        src: "/projects/andam-davao/v140-103822.webp",
+        alt: "The evacuation map, with colored center markers over a Davao City OpenStreetMap, a center search field, and map controls",
+        caption: "Evacuation map",
+        width: 720,
+        height: 1624,
+      },
+      {
+        src: "/projects/andam-davao/v140-103844.webp",
+        alt: "The evacuation centers list, with status filters and center cards showing capacity, occupancy, verification time, and favorites",
+        caption: "Centers directory",
+        width: 720,
+        height: 1624,
+      },
+      {
+        src: "/projects/andam-davao/v140-103903.webp",
+        alt: "The emergency hotlines screen, listing national, Davao City DRRMO, Red Cross, BFP, PNP, and DOH numbers with Call buttons",
+        caption: "Emergency hotlines",
+        width: 720,
+        height: 1624,
       },
     ],
   },

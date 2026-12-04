@@ -14,6 +14,7 @@ export default function ProjectCard({
   repo,
   demo,
   paper,
+  links: additionalLinks,
   images,
   about,
   features,
@@ -26,6 +27,7 @@ export default function ProjectCard({
   const links = [
     demo ? { label: "Live demo", href: demo } : null,
     repo ? { label: "GitHub", href: repo } : null,
+    ...(additionalLinks ?? []),
     paper ? { label: "Paper (PDF)", href: paper } : null,
   ].filter((link): link is { label: string; href: string } => link !== null);
 
