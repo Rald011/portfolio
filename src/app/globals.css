@@ -425,10 +425,6 @@ h1, h2, h3, p {
   gap: 0.6rem;
 }
 
-.nav-toggle {
-  display: none;
-}
-
 .nav-mobile {
   display: none;
   position: absolute;
@@ -504,6 +500,10 @@ h1, h2, h3, p {
   color: var(--text);
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.nav-toggle {
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

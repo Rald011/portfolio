@@ -120,7 +120,15 @@ export default function Navbar() {
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
     const onChange = () => {
-      if (mq.matches) setOpen(false);
+      if (!mq.matches) return;
+      setOpen(false);
+      const active = document.activeElement;
+      if (
+        (toggleRef.current && active === toggleRef.current) ||
+        (mobileRef.current?.contains(active) ?? false)
+      ) {
+        document.querySelector<HTMLElement>(".brand")?.focus();
+      }
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
