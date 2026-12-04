@@ -1,4 +1,4 @@
-import { github, profile } from "@/data/profile";
+import { github, profile, siteRepo } from "@/data/profile";
 
 export default function Footer() {
   return (
@@ -10,6 +10,10 @@ export default function Footer() {
         <div className="footer-links">
           <a href={github.href} target="_blank" rel="noreferrer noopener">
             {github.label}
+          </a>
+          <a href={siteRepo} target="_blank" rel="noreferrer noopener">
+            Site source
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a href={profile.resume} target="_blank" rel="noreferrer noopener">
             Resume

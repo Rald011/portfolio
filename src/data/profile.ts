@@ -5,6 +5,8 @@ export type ProfileLink = {
 
 export const siteUrl = "https://patiag.vercel.app";
 
+export const siteRepo = "https://github.com/Rald011/portfolio";
+
 export const github: ProfileLink = {
   label: "GitHub",
   href: "https://github.com/Rald011",

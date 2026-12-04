@@ -1,3 +1,5 @@
+import { siteRepo } from "@/data/profile";
+
 export type ProjectImage = {
   src: string;
   alt: string;
@@ -175,6 +177,25 @@ export const projects: Project[] = [
       "Error messages in Bisaya, with line numbers for syntax errors",
       "A command-line runner and an interactive REPL",
       "An online playground with built-in examples such as factorial and FizzBuzz",
+    ],
+  },
+  {
+    slug: "portfolio",
+    title: "This portfolio",
+    category: "Frontend",
+    year: "2026",
+    context: "Personal project",
+    description:
+      "The site you are reading: a portfolio built with Next.js and React, styled with hand-written CSS instead of a component library.",
+    stack: ["Next.js", "React", "Hand-written CSS"],
+    repo: siteRepo,
+    about: [
+      "I designed and built this portfolio as a frontend piece: an editorial layout, a small design system in CSS, and no UI framework.",
+    ],
+    features: [
+      "A design system in hand-written CSS: a sage and ink palette, Archivo and Source Serif type, hairline rules, and tight corners instead of a component library.",
+      "Accessibility: a skip link, visible focus styles, reduced-motion support, enlarged touch targets on small screens, a focus-trapped mobile menu, and ARIA state on toggles.",
+      "Performance: static pages, a small set of client components, self-hosted fonts through next/font, optimized WebP screenshots through next/image, and generated Open Graph images.",
     ],
   },
 ];
