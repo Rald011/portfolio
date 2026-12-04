@@ -1248,6 +1248,10 @@ h1, h2, h3, p {
   background: var(--accent-2);
 }
 
+.project-highlights {
+  margin-top: 0.65rem;
+}
+
 .skills-head {
   position: relative;
   display: grid;

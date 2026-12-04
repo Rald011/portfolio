@@ -19,7 +19,9 @@ export default function ProjectCard({
   features,
 }: Project) {
   const primaryHref = repo ?? demo;
-  const hasDetails = Boolean(about?.length || features?.length);
+  const detailFeatures =
+    features && features.length > 2 ? features.slice(2) : undefined;
+  const hasDetails = Boolean(about?.length || detailFeatures?.length);
 
   const links = [
     demo ? { label: "Live demo", href: demo } : null,
@@ -47,6 +49,13 @@ export default function ProjectCard({
         </h3>
         {context && <p className="project-context">{context}</p>}
         <p className="project-desc">{description}</p>
+        {features && features.length > 0 && (
+          <ul className="project-details-features project-highlights">
+            {features.slice(0, 2).map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="project-side">
@@ -112,7 +121,9 @@ export default function ProjectCard({
         </div>
       )}
 
-      {hasDetails && <ProjectDetails about={about} features={features} />}
+      {hasDetails && (
+        <ProjectDetails about={about} features={detailFeatures} />
+      )}
     </article>
   );
 }
