@@ -13,15 +13,6 @@ Live: https://patiag.vercel.app
 - TypeScript 5.5.4
 - ESLint 8.57.0 with eslint-config-next 14.2.5
 
-## Run locally
-
-```bash
-npm install
-npm run dev        # start the dev server
-npm run lint       # run next lint
-npx tsc --noEmit   # typecheck
-```
-
 ## Project structure
 
 - `src/app` routes, layout, and metadata
