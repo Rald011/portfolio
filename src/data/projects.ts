@@ -81,6 +81,33 @@ export const projects: Project[] = [
       },
     ],
   },
+  // TODO: add a screenshot of the live playground at
+  // /projects/bisaya-lang/playground.webp, then list it under images.
+  {
+    slug: "bisaya-lang",
+    title: "Bisaya-lang",
+    category: "Programming language",
+    year: "2026",
+    context: "Personal project",
+    description:
+      "A small programming language with Bisaya (Cebuano) keywords, written in Python from scratch, with a playground that runs in the browser.",
+    stack: ["Python", "Pyodide", "pytest", "GitHub Pages"],
+    repo: "https://github.com/Rald011/bisaya-lang",
+    demo: "https://rald011.github.io/bisaya-lang/",
+    about: [
+      "Bisaya-lang is a programming language whose keywords are Bisaya words: himo declares a variable, kung and kung dili make a decision, samtang loops, buhat defines a function, and ibalik returns a value.",
+      "I wrote the lexer, a recursive-descent parser, and a tree-walking interpreter in Python. It supports indentation-based blocks, functions, recursion, and error messages written in Bisaya. A pytest suite of 36 tests covers the three stages.",
+      "The playground runs the same Python interpreter in the browser with Pyodide, so there is no server. It is hosted for free on GitHub Pages.",
+    ],
+    features: [
+      "A lexer that handles indentation, comments, strings, and numbers",
+      "A recursive-descent parser with correct operator precedence",
+      "Variables, if and else chains, while loops, functions, and recursion",
+      "Error messages in Bisaya, with line numbers for syntax errors",
+      "A command-line runner and an interactive REPL",
+      "An online playground with built-in examples such as factorial and FizzBuzz",
+    ],
+  },
   {
     slug: "focusmode",
     title: "FocusMode",
@@ -152,31 +179,6 @@ export const projects: Project[] = [
         width: 1080,
         height: 2436,
       },
-    ],
-  },
-  {
-    slug: "bisaya-lang",
-    title: "Bisaya-lang",
-    category: "Programming language",
-    year: "2026",
-    context: "Personal project",
-    description:
-      "A small programming language with Bisaya (Cebuano) keywords, written in Python from scratch, with a playground that runs in the browser.",
-    stack: ["Python", "Pyodide", "pytest", "GitHub Pages"],
-    repo: "https://github.com/Rald011/bisaya-lang",
-    demo: "https://rald011.github.io/bisaya-lang/",
-    about: [
-      "Bisaya-lang is a programming language whose keywords are Bisaya words: himo declares a variable, kung and kung dili make a decision, samtang loops, buhat defines a function, and ibalik returns a value.",
-      "I wrote the lexer, a recursive-descent parser, and a tree-walking interpreter in Python. It supports indentation-based blocks, functions, recursion, and error messages written in Bisaya. A pytest suite of 36 tests covers the three stages.",
-      "The playground runs the same Python interpreter in the browser with Pyodide, so there is no server. It is hosted for free on GitHub Pages.",
-    ],
-    features: [
-      "A lexer that handles indentation, comments, strings, and numbers",
-      "A recursive-descent parser with correct operator precedence",
-      "Variables, if and else chains, while loops, functions, and recursion",
-      "Error messages in Bisaya, with line numbers for syntax errors",
-      "A command-line runner and an interactive REPL",
-      "An online playground with built-in examples such as factorial and FizzBuzz",
     ],
   },
   {
