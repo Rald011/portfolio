@@ -425,6 +425,10 @@ h1, h2, h3, p {
   gap: 0.6rem;
 }
 
+.nav-cta {
+  padding: 0.6rem 1.1rem;
+}
+
 .nav-mobile {
   display: none;
   position: absolute;

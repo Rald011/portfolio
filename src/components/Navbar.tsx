@@ -198,7 +198,6 @@ export default function Navbar() {
             <a
               href="#contact"
               className="btn btn-primary nav-cta"
-              style={{ padding: "0.6rem 1.1rem" }}
             >
               Let&apos;s talk
             </a>
