@@ -4,7 +4,7 @@ import { github, profile } from "@/data/profile";
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section" tabIndex={-1}>
       <div className="container">
         <div className="contact">
           <h2>

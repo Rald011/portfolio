@@ -74,10 +74,37 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return;
 
+    const drawer = mobileRef.current;
+    const toggle = toggleRef.current;
+    if (!drawer) return;
+
+    const focusables = () =>
+      [
+        toggle,
+        ...drawer.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      ].filter((item): item is HTMLElement => item !== null);
+
+    focusables()[1]?.focus();
+
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        toggleRef.current?.focus();
+        toggle?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -99,7 +126,14 @@ export default function Navbar() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const close = () => setOpen(false);
+  const close = (target?: string) => {
+    setOpen(false);
+    if (target) {
+      document
+        .querySelector<HTMLElement>(target)
+        ?.focus({ preventScroll: true });
+    }
+  };
 
   const toggleTheme = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -115,7 +149,7 @@ export default function Navbar() {
   return (
     <header className="nav">
       <nav className="container nav-inner" aria-label="Primary">
-        <a href="#top" className="brand" onClick={close}>
+        <a href="#top" className="brand" onClick={() => close()}>
           <span className="brand-mark" aria-hidden="true">
             JP
           </span>
@@ -195,7 +229,7 @@ export default function Navbar() {
               href={link.href}
               className="nav-mobile-link"
               aria-current={active === link.href ? "location" : undefined}
-              onClick={close}
+              onClick={() => close(link.href)}
             >
               {link.label}
             </a>
@@ -205,13 +239,13 @@ export default function Navbar() {
             className="nav-mobile-link"
             target="_blank"
             rel="noreferrer noopener"
-            onClick={close}
+            onClick={() => close()}
           >
             Resume (PDF)
           </a>
           <div className="nav-mobile-foot">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <a href="#contact" className="btn btn-primary" onClick={close}>
+            <a href="#contact" className="btn btn-primary" onClick={() => close("#contact")}>
               Let&apos;s talk
             </a>
           </div>

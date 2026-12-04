@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 
 export default function About() {
   return (
-    <section id="about" className="section about">
+    <section id="about" className="section about" tabIndex={-1}>
       <div className="container">
         <div className="about-grid">
           <h2 className="about-title">

@@ -11,7 +11,7 @@ const marqueeItems = skills.flatMap((group) => group.items);
 
 export default function Skills() {
   return (
-    <section id="skills" className="section skills">
+    <section id="skills" className="section skills" tabIndex={-1}>
       <div className="container">
         <div className="skills-head">
           <h2 className="skills-title">

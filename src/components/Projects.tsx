@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
-    <section id="projects" className="section projects">
+    <section id="projects" className="section projects" tabIndex={-1}>
       <CursorGlow />
       <div className="container">
         <div className="projects-head">
