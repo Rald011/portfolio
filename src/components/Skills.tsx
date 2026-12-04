@@ -36,6 +36,7 @@ export default function Skills() {
                     }}
                   >
                     {item}
+                    {itemIndex < group.items.length - 1 ? "," : ""}
                   </span>
                 ))}
               </dd>

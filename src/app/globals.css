@@ -1449,10 +1449,6 @@ h1, h2, h3, p {
   margin-right: 0.3em;
 }
 
-.skill-item:not(:last-child)::after {
-  content: ",";
-}
-
 .reveal.is-visible .skill-item {
   opacity: 1;
   transform: translateY(0);
