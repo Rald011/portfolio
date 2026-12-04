@@ -83,7 +83,11 @@ export default function ProjectCard({
       </div>
 
       {images && images.length > 0 && (
-        <div className="project-gallery">
+        <div
+          className={`project-gallery${
+            slug === "connectapp" ? " project-gallery--natural" : ""
+          }`}
+        >
           {images.map((image) => (
             <figure key={image.src} className="project-gallery-item">
               <a

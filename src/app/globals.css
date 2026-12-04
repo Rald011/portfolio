@@ -1052,6 +1052,17 @@ h1, h2, h3, p {
   gap: 1rem;
 }
 
+.project-gallery--natural {
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  align-items: start;
+}
+
+.project-gallery--natural .project-gallery-item img {
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+
 .project-gallery-item {
   margin: 0;
 }
