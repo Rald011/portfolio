@@ -10,6 +10,7 @@ export default function ProjectCard({
   stack,
   year,
   status,
+  context,
   repo,
   demo,
   paper,
@@ -17,7 +18,6 @@ export default function ProjectCard({
   about,
   features,
 }: Project) {
-  const shot = images?.[0];
   const primaryHref = repo ?? demo;
   const hasDetails = Boolean(about?.length || features?.length);
 
@@ -45,22 +45,11 @@ export default function ProjectCard({
           )}
           {status && <span className="project-status">{status}</span>}
         </h3>
+        {context && <p className="project-context">{context}</p>}
         <p className="project-desc">{description}</p>
       </div>
 
       <div className="project-side">
-        {shot && (
-          <figure className="project-shot">
-            <Image
-              src={shot.src}
-              alt={shot.alt}
-              width={shot.width}
-              height={shot.height}
-              sizes="(min-width: 900px) 150px, (min-width: 640px) 132px, 160px"
-            />
-          </figure>
-        )}
-
         <p className="project-tags">{stack.join(", ")}</p>
 
         {links.length > 0 && (
@@ -92,6 +81,30 @@ export default function ProjectCard({
           </div>
         )}
       </div>
+
+      {images && images.length > 0 && (
+        <div className="project-gallery">
+          {images.map((image) => (
+            <figure key={image.src} className="project-gallery-item">
+              <a
+                href={image.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open screenshot full size"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(min-width: 640px) 190px, 45vw"
+                />
+              </a>
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
 
       {hasDetails && <ProjectDetails about={about} features={features} />}
     </article>
