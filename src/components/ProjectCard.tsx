@@ -90,7 +90,9 @@ export default function ProjectCard({
                 href={image.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open screenshot full size"
+                aria-label={`Open screenshot full size${
+                  image.caption ? `: ${image.caption}` : ""
+                }`}
               >
                 <Image
                   src={image.src}
