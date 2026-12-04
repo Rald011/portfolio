@@ -1,4 +1,4 @@
-# Jerald Patiag Portfolio
+# Jerald James Patiag Portfolio
 
 My personal portfolio site, built with Next.js.
 
