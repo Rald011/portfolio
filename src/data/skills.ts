@@ -6,7 +6,7 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
   {
     group: "Languages",
-    items: ["Java", "Kotlin", "JavaScript", "C++", "HTML", "CSS"],
+    items: ["Java", "Kotlin", "JavaScript", "Python", "C++", "HTML", "CSS"],
   },
   {
     group: "Frameworks",

@@ -84,7 +84,7 @@ export const projects: Project[] = [
     title: "FocusMode",
     category: "Productivity",
     year: "2026",
-    context: "Group project for HCI 101, May 2026",
+    context: "Team project, May 2026",
     description:
       "A single-screen Pomodoro dashboard for students, built with HTML, CSS, and JavaScript.",
     stack: ["HTML", "CSS", "JavaScript"],
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     ],
     about: [
       "Students struggle to concentrate with constant phone alerts and cluttered productivity tools. FocusMode keeps a timer, a task list, and background sound on one screen, so there is no switching between apps.",
-      "It was a group project for Human and Computer Interaction 101 at Holy Cross of Davao College, completed in May 2026 by a team of five. The paper covers the problem, objectives, proposed solution, and interface designs.",
+      "It was a team project with four classmates, completed in May 2026. The paper covers the problem, objectives, proposed solution, and interface designs.",
     ],
     features: [
       "A focus timer with three stages: focus, 25 minutes by default; short break, 5 minutes; and long break, 15 minutes. The lengths can be adjusted, and the timer moves from one stage to the next on its own.",
@@ -124,6 +124,7 @@ export const projects: Project[] = [
     slug: "connectapp",
     title: "connectapp",
     category: "Campus social",
+    year: "2026",
     description:
       "An Android campus social app with Firebase sign-in and a home feed of posts and trending hashtags, built in Java and Kotlin.",
     stack: ["Java", "Kotlin", "Firebase", "Android"],

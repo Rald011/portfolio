@@ -67,8 +67,8 @@ export default function Hero() {
             <p className="hero-lede">
               <span className="hero-lede-inner">
                 I&apos;m a second-year Information Technology student in Davao
-                City. I work in Java, Kotlin, and JavaScript. I build Android apps
-                and web projects around the person using them.
+                City. I work in Java, Kotlin, JavaScript, and Python. I build
+                Android apps and web projects around the person using them.
               </span>
             </p>
             <div className="hero-cta">
