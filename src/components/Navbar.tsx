@@ -185,6 +185,7 @@ export default function Navbar() {
             rel="noreferrer noopener"
           >
             Resume
+            <span className="sr-only"> (PDF, opens in a new tab)</span>
           </a>
           <span
             ref={indicatorRef}
