@@ -6,18 +6,18 @@ import Magnetic from "@/components/Magnetic";
 
 const title = "I build software for everyday use.";
 
-let letterIndex = 0;
-const titleLines = ["I build software", "for everyday use."].map((line) =>
-  line.split(" ").map((word) =>
-    word.split("").map((char) => {
-      const delay = 40 + letterIndex * 10;
-      letterIndex += 1;
-      return { char, delay };
-    }),
-  ),
-);
-
 export default function Hero() {
+  let letterIndex = 0;
+  const titleLines = ["I build software", "for everyday use."].map((line) =>
+    line.split(" ").map((word) =>
+      word.split("").map((char) => {
+        const delay = 40 + letterIndex * 10;
+        letterIndex += 1;
+        return { char, delay };
+      }),
+    ),
+  );
+
   return (
     <section id="top" className="hero">
       <CursorGlow />
