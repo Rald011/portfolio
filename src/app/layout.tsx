@@ -58,9 +58,9 @@ const bootScript = `
   var root = document.documentElement;
   root.classList.add("js");
   try {
-    if (!sessionStorage.getItem("intro-played")) {
+    if (!localStorage.getItem("intro-played")) {
       root.setAttribute("data-intro", "1");
-      sessionStorage.setItem("intro-played", "1");
+      localStorage.setItem("intro-played", "1");
     }
   } catch (e) {}
 })();

@@ -10,7 +10,7 @@ let letterIndex = 0;
 const titleLines = ["I build software", "for everyday use."].map((line) =>
   line.split(" ").map((word) =>
     word.split("").map((char) => {
-      const delay = 120 + letterIndex * 18;
+      const delay = 40 + letterIndex * 10;
       letterIndex += 1;
       return { char, delay };
     }),
