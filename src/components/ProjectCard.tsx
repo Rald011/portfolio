@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { Project } from "@/data/projects";
 import ProjectDetails from "@/components/ProjectDetails";
+import ScreenshotCarousel from "@/components/ScreenshotCarousel";
 
 export default function ProjectCard({
   slug,
@@ -94,33 +94,7 @@ export default function ProjectCard({
       </div>
 
       {images && images.length > 0 && (
-        <div
-          className={`project-gallery${
-            slug === "connectapp" ? " project-gallery--natural" : ""
-          }`}
-        >
-          {images.map((image) => (
-            <figure key={image.src} className="project-gallery-item">
-              <a
-                href={image.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open screenshot full size${
-                  image.caption ? `: ${image.caption}` : ""
-                }`}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  sizes="(min-width: 640px) 190px, 45vw"
-                />
-              </a>
-              {image.caption && <figcaption>{image.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
+        <ScreenshotCarousel images={images} projectTitle={title} />
       )}
 
       {hasDetails && (
