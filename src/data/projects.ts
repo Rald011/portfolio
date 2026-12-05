@@ -218,8 +218,8 @@ export const projects: Project[] = [
       },
       {
         src: "/images/campus-home.png",
-        alt: "The Connect home feed, with a row of trending hashtags, two posts, and a bottom navigation bar",
-        caption: "Home feed",
+        alt: "The Connect home screen, a non-functional UI preview with sample posts, trending hashtags, and a bottom navigation bar",
+        caption: "Home screen (UI only, not functional)",
         width: 1080,
         height: 2436,
       },
