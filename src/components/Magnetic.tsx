@@ -11,9 +11,7 @@ export default function Magnetic({ children }: { children: ReactNode }) {
     const element = ref.current;
     if (!element) return;
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!fine.matches || reduce.matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     let next = { x: 0, y: 0 };
@@ -24,6 +22,7 @@ export default function Magnetic({ children }: { children: ReactNode }) {
     };
 
     const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
       const rect = element.getBoundingClientRect();
       next = {
         x: clamp((event.clientX - (rect.left + rect.width / 2)) * 0.25),
