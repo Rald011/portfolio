@@ -10,9 +10,8 @@ export default function CursorGlow() {
     const section = glow?.closest("section");
     if (!glow || !section) return;
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!fine.matches || reduce.matches) return;
+    // Gate per event, not per device: hybrid and coarse-primary devices can still have a mouse.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     let x = 0;
@@ -25,6 +24,7 @@ export default function CursorGlow() {
     };
 
     const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
       x = event.clientX - rect.left;
       y = event.clientY - rect.top;
       glow.style.opacity = "1";
