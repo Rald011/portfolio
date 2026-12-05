@@ -16,6 +16,8 @@
     "react-dom": "^19.2.9"
   },
   "devDependencies": {
+    "@argos-ci/playwright": "^8.0.2",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^20.14.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
