@@ -10,7 +10,7 @@
   --accent-2: #0a7f68;
   --accent-3: #b1832b;
   --shadow: 0 24px 60px -32px rgba(20, 33, 28, 0.35);
-  --grid-line: rgba(20, 33, 28, 0.055);
+  --grid-line: rgba(20, 33, 28, 0.08);
   --code-bg: #14211c;
   --code-text: #dfe6d9;
 }
@@ -27,7 +27,7 @@
   --accent-2: #4fd1b4;
   --accent-3: #e6c35b;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
-  --grid-line: rgba(214, 226, 214, 0.06);
+  --grid-line: rgba(214, 226, 214, 0.09);
   --code-bg: #0b1210;
   --code-text: #dfe6d9;
 }
@@ -50,6 +50,20 @@ body {
   transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-x: clip;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 a {
@@ -592,20 +606,6 @@ h1, h2, h3, p {
   isolation: isolate;
   overflow: clip;
   padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(3.5rem, 5vw, 4.5rem);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 78%);
-  mask-image: linear-gradient(to bottom, #000, transparent 78%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 .hero > .container {
