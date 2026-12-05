@@ -198,7 +198,7 @@ export const projects: Project[] = [
   {
     slug: "connectapp",
     title: "connectapp",
-    category: "Campus social",
+    category: "Authentication",
     year: "2026",
     description:
       "An Android authentication project with Firebase email and password sign-in and sign-up, built in Java and Kotlin.",
