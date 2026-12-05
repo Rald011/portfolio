@@ -1137,8 +1137,8 @@ h1, h2, h3, p {
 }
 
 .screenshot-carousel-item {
-  flex: 0 0 78vw;
-  width: 78vw;
+  flex: 0 0 auto;
+  width: auto;
   max-width: 320px;
   min-width: 0;
   margin: 0;
@@ -1423,11 +1423,6 @@ h1, h2, h3, p {
     margin-inline: 0;
     padding: 0.25rem 0 0.75rem;
     scroll-padding-inline: 0;
-  }
-
-  .screenshot-carousel-item {
-    flex-basis: clamp(220px, 26vw, 300px);
-    width: clamp(220px, 26vw, 300px);
   }
 
   .screenshot-carousel-image {
