@@ -1,3 +1,4 @@
+import GithubGraphScroll from "@/components/GithubGraphScroll";
 import MaskText from "@/components/MaskText";
 import {
   getGithubActivity,
@@ -37,17 +38,37 @@ const relativeDate = (iso: string) => {
 };
 
 const monthLabels = (weeks: ContributionWeek[]) => {
-  let previousMonth = -1;
+  const labels = weeks.map(() => "");
+  const spans: { index: number; label: string; weeks: number }[] = [];
 
-  return weeks.map((week) => {
+  weeks.forEach((week, index) => {
     const first = week.days[0];
-    if (!first) return "";
+    if (!first) return;
 
-    const month = toDate(first.date).getUTCMonth();
-    const label = month === previousMonth ? "" : MONTH_FORMAT.format(toDate(first.date));
-    previousMonth = month;
-    return label;
+    const date = toDate(first.date);
+    const label = MONTH_FORMAT.format(date);
+    const current = spans[spans.length - 1];
+
+    if (current?.label === label) {
+      current.weeks += 1;
+      return;
+    }
+
+    spans.push({ index, label, weeks: 1 });
   });
+
+  // Partial months at either edge cannot carry a readable label.
+  const rendered = spans.filter((span) => span.weeks >= 2);
+  rendered.forEach((span) => {
+    labels[span.index] = span.label;
+  });
+
+  // Adjacent labels are too close together to read.
+  if (rendered.length > 1 && rendered[1].index - rendered[0].index < 2) {
+    labels[rendered[0].index] = "";
+  }
+
+  return labels;
 };
 
 export default async function GithubActivity() {
@@ -99,7 +120,7 @@ export default async function GithubActivity() {
 
         {hasGraph ? (
           <div className="github-graph">
-            <div className="github-graph-scroll">
+            <GithubGraphScroll>
               <div className="github-calendar">
                 <div
                   className="github-months"
@@ -139,7 +160,7 @@ export default async function GithubActivity() {
                   ))}
                 </div>
               </div>
-            </div>
+            </GithubGraphScroll>
             <div className="github-legend" aria-hidden="true">
               <span>Less</span>
               <span className="github-legend-cells">

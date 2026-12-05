@@ -2058,6 +2058,10 @@ h1, h2, h3, p {
   .section {
     padding: 4rem 0;
   }
+  .github {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
   .hero-meta-inner {
     flex-direction: column;
     align-items: flex-start;
