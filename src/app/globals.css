@@ -1736,7 +1736,7 @@ h1, h2, h3, p {
 .github-legend {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0.4rem;
   margin-top: 0.5rem;
   font-size: 0.7rem;
