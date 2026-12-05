@@ -1,7 +1,6 @@
 .opencode/
 opencode.json
 opencode.jsonc
-AGENTS.md
 node_modules/
 .next/
 out/
