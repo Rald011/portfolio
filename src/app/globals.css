@@ -1694,6 +1694,7 @@ h1, h2, h3, p {
 
 .github-calendar {
   width: max-content;
+  margin-inline: auto;
 }
 
 .github-months {
