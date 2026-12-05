@@ -201,14 +201,12 @@ export const projects: Project[] = [
     category: "Campus social",
     year: "2026",
     description:
-      "An Android campus social app with Firebase sign-in and a home feed of posts and trending hashtags, built in Java and Kotlin.",
+      "An Android authentication project with Firebase email and password sign-in and sign-up, built in Java and Kotlin.",
     stack: ["Java", "Kotlin", "Firebase", "Android"],
     repo: "https://github.com/Rald011/connectapp",
     features: [
-      "Email and password sign-in and sign-up with Firebase Authentication",
-      "A home feed of posts with a row of trending hashtags",
-      "Post cards with Like, Comment, and Share actions",
-      "Bottom navigation for Home, Search, Alerts, and Profile",
+      "Email and password sign-up and log-in with Firebase Authentication",
+      "Login and account creation screens",
     ],
     images: [
       {
