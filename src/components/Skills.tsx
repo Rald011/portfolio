@@ -1,3 +1,4 @@
+import CursorGlow from "@/components/CursorGlow";
 import MaskText from "@/components/MaskText";
 import SkillsMarquee from "@/components/SkillsMarquee";
 import { skills } from "@/data/skills";
@@ -12,6 +13,7 @@ const marqueeItems = skills.flatMap((group) => group.items);
 export default function Skills() {
   return (
     <section id="skills" className="section skills" tabIndex={-1}>
+      <CursorGlow />
       <div className="container">
         <div className="skills-head">
           <h2 className="skills-title">

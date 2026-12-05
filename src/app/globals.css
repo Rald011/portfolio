@@ -201,6 +201,19 @@ h1, h2, h3, p {
   transition-delay: var(--d, 0ms);
 }
 
+.about,
+.skills {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.about > .container,
+.skills > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .about {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
