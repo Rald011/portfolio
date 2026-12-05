@@ -201,7 +201,7 @@ export const projects: Project[] = [
     category: "Authentication",
     year: "2026",
     description:
-      "An Android authentication project with Firebase email and password sign-in and sign-up, built in Java and Kotlin.",
+      "An Android authentication project with Firebase email and password sign-in and sign-up, built in Java and Kotlin. The home feed screen is a UI preview and is not functional.",
     stack: ["Java", "Kotlin", "Firebase", "Android"],
     repo: "https://github.com/Rald011/connectapp",
     features: [
