@@ -101,8 +101,6 @@ export default function ScreenshotCarousel({
               key={image.src}
               className="screenshot-carousel-item"
               data-carousel-item
-              role="group"
-              aria-roledescription="slide"
               aria-label={`${index + 1} of ${images.length}`}
             >
               <button
