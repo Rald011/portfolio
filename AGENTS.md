@@ -5,7 +5,7 @@
 - Env: `GITHUB_TOKEN` is read from `process.env`; Next loads `.env.local` at the repo root (not present in this checkout). Set it in Vercel for production. `.env.example` is the template. Never open or edit `.env` files.
 - Commands: lint with `npm run lint`; types with `npx tsc --noEmit`. Do not run build on Termux.
 - Deploy: Vercel auto-deploys `main`; other branches get previews. CI job `check` runs `npm ci`, `npm run lint`, `npx tsc --noEmit`.
-- Branches: keep the `test` branch; never delete it.
+- Branches: create a `test` branch only to preview on Vercel, then delete it after the preview is no longer needed.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
