@@ -198,15 +198,24 @@ export const projects: Project[] = [
   {
     slug: "connectapp",
     title: "connectapp",
-    category: "Authentication",
+    category: "Social feed",
     year: "2026",
     description:
-      "An Android authentication project with Firebase email and password sign-in and sign-up, built in Java and Kotlin. The home feed screen is a UI preview and is not functional.",
-    stack: ["Java", "Kotlin", "Firebase", "Android"],
+      "An Android social feed app built with Java and Kotlin, with Firebase Authentication for username sign-up and log-in and a Cloud Firestore feed for posts and likes.",
+    stack: [
+      "Java",
+      "Kotlin",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Android",
+      "GitHub Actions",
+    ],
     repo: "https://github.com/Rald011/connectapp",
     features: [
-      "Email and password sign-up and log-in with Firebase Authentication",
-      "Login and account creation screens",
+      "Sign up with a username and log in with Firebase Authentication",
+      "Create posts in a Cloud Firestore feed, like and unlike them with counts, and delete your own posts with a long press",
+      "Firestore security rules only allow users to delete their own posts and likes",
+      "GitHub Actions builds the APK",
     ],
     images: [
       {
@@ -218,8 +227,8 @@ export const projects: Project[] = [
       },
       {
         src: "/images/campus-home.png",
-        alt: "The Connect home screen, a non-functional UI preview with sample posts, trending hashtags, and a bottom navigation bar",
-        caption: "Home screen (UI only, not functional)",
+        alt: "The Connect home feed, with trending hashtags, posts showing Like, Comment, and Share actions, a create post button, and a bottom navigation bar",
+        caption: "Home feed",
         width: 1080,
         height: 2436,
       },
