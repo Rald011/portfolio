@@ -243,8 +243,9 @@ function mapEvent(event: GithubEvent): GithubActivityItem | null {
     if (event.payload?.action === "opened") {
       label = "Opened a pull request";
     } else if (
-      event.payload?.action === "closed" &&
-      event.payload.pull_request?.merged
+      event.payload?.action === "merged" ||
+      (event.payload?.action === "closed" &&
+        event.payload.pull_request?.merged)
     ) {
       label = "Merged a pull request";
     } else {
@@ -285,6 +286,7 @@ async function fetchRecentActivity(): Promise<GithubActivityItem[]> {
     return events
       .map((event) => mapEvent(event as GithubEvent))
       .filter((item): item is GithubActivityItem => item !== null)
+      .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, 5);
   } catch {
     return [];
