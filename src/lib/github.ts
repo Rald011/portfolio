@@ -286,6 +286,7 @@ async function fetchRecentActivity(): Promise<GithubActivityItem[]> {
     return events
       .map((event) => mapEvent(event as GithubEvent))
       .filter((item): item is GithubActivityItem => item !== null)
+      .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, 5);
   } catch {
     return [];
