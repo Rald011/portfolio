@@ -15,5 +15,5 @@ test("home", async ({ page }) => {
   });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  await argosScreenshot(page, "home", { hide: ["#github"] });
+  await argosScreenshot(page, "home", { remove: ["#github"] });
 });
