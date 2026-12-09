@@ -3,7 +3,8 @@
 - Stack: Next.js 16.5.0 App Router, React 19.2.9, TypeScript 5.9.3, ESLint 9.39.5. Styling is hand-written CSS; no Tailwind.
 - Layout: `src/app` routes, layout and metadata; `src/components` UI; `src/data` profile, projects and skills content; `src/lib/github.ts` GitHub activity fetching with revalidate every 3600s.
 - Env: `GITHUB_TOKEN` is read from `process.env`; Next loads `.env.local` at the repo root (not present in this checkout). Set it in Vercel for production. `.env.example` is the template. Never open or edit `.env` files.
-- Commands: lint with `npm run lint`; types with `npx tsc --noEmit`. Do not run build on Termux.
+- Commands: lint with `npm run lint`; types with `npx tsc --noEmit`; unit test with `npm test` (runs only `src/components/screenshotCarousel.test.ts`, works on Termux). Do not run build on Termux.
+- Visual tests (Playwright + Argos) run in CI only and cannot be verified on device.
 - Deploy: Vercel auto-deploys `main`; other branches get previews. CI job `check` runs `npm ci`, `npm run lint`, `npx tsc --noEmit`.
 - Branches: create a `test` branch only to preview on Vercel, then delete it after the preview is no longer needed.
 
