@@ -1190,6 +1190,17 @@ h1, h2, h3, p {
   color: var(--muted);
 }
 
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1201,6 +1212,7 @@ h1, h2, h3, p {
   padding: 4.5rem 1rem 1rem;
   background: rgba(8, 14, 11, 0.94);
   overscroll-behavior: contain;
+  animation: lightbox-in 200ms ease-out;
 }
 
 .lightbox-close {
@@ -2144,6 +2156,7 @@ h1, h2, h3, p {
   .project-link,
   .project-link:active,
   .project-link svg,
+  .lightbox,
   .project-details-toggle,
   .project-details-toggle:active {
     transform: none !important;
