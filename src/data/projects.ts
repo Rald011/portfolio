@@ -60,6 +60,9 @@ export const projects: Project[] = [
       "Required sign-in with email or Google",
       "My Emergency Contacts: add, edit, and delete, synced to the account",
       "Map legend starts collapsed, and the camera fits all evacuation centers on open",
+      "Admin dashboard, hosted on Vercel, for publishing announcements that are pushed once each",
+      "Automatic GDACS disaster alerts: a GitHub Actions job runs every 30 minutes and writes to Firestore, and Urgent and Emergency alerts go out by Firebase push to the public_alerts topic on an alarm channel",
+      "Manual demo-alert workflow for live presentations",
     ],
     images: [
       {
