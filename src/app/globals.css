@@ -989,11 +989,11 @@ h1, h2, h3, p {
   }
 }
 
-.project-row:focus-within {
+.project-row:has(:focus-visible) {
   transform: translateY(-2px);
 }
 
-.project-row:focus-within .screenshot-carousel-image {
+.project-row:has(:focus-visible) .screenshot-carousel-image {
   transform: scale(1.02);
 }
 
@@ -2173,7 +2173,7 @@ h1, h2, h3, p {
   }
   .project-row,
   .project-row:hover,
-  .project-row:focus-within,
+  .project-row:has(:focus-visible),
   .project-row:active,
   .screenshot-carousel-image,
   .github-repo,
