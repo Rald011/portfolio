@@ -56,11 +56,14 @@ export default function ScreenshotCarousel({
     if (!track || !item) return;
 
     const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     track.scrollBy({
       left:
         direction *
         getCarouselScrollStep(item.getBoundingClientRect().width, gap),
-      behavior: "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
     });
   };
 
