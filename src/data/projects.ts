@@ -32,7 +32,7 @@ export const projects: Project[] = [
     title: "Andam Davao",
     category: "Disaster preparedness",
     year: "2026",
-    context: "Android app, forked from daku48/Andam-Davao",
+    context: "Group project, forked from daku48/Andam-Davao",
     description:
       "An Android disaster preparedness app for Davao City, built with Kotlin and Jetpack Compose. Residents sign in with email or Google, find evacuation centers on an OpenStreetMap map with live Firestore status, save personal emergency contacts, and get push alerts. It shows cached data when offline.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "OpenStreetMap", "Android"],
