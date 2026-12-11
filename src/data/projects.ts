@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "Unit tests cover the core logic: center sorting, time handling, location, weather parsing, and JSON storage. CI runs the tests, lint, and a debug APK build.",
       "Statuses are live from Firestore, but evacuation center and announcement data is sample data, not DRRMO-verified, and a pilot with local disaster management offices is planned before any public release.",
       "This is a fork, and I wrote most of its commits. I built the offline cache and shared ViewModel, moved the map to OpenStreetMap, added push notification support, and wrote the unit tests and the GitHub Actions workflow. In v1.4.0 I added required sign-in with email and Google, a My Emergency Contacts screen synced to the user's account (Firebase Realtime Database), per-account favorites, a collapsed map legend, and a camera that fits all centers on open. I also did a hardening pass: accessibility (48dp touch targets, tab and toggle semantics, status labels, saveable filters), performance (diffed map markers, memoized list state, gated background polling), moving UI strings into resources, Firebase security rules tests, a release CI build, and fixes for lifecycle handling, time parsing, URL allowlisting, phone normalization, and XSS.",
-      "This fork builds on the original app by daku48 and the group. Two of my pull requests (#14 and #15) were merged into the original repo, and v1.5.0 is tagged.",
+      "Two of my pull requests (#14 and #15) were merged into the original repo, and v1.5.0 is tagged.",
     ],
     features: [
       "Evacuation center map and directory, with live Open, Full, Closed, and Unknown status from Firebase Firestore",
