@@ -2,6 +2,7 @@ import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import CursorGlow from "@/components/CursorGlow";
 import MaskText from "@/components/MaskText";
+import { type CSSProperties } from "react";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
@@ -13,7 +14,10 @@ export default function Projects() {
           <h2 className="projects-title">
             <MaskText text="Selected work" />
           </h2>
-          <div className="projects-intro">
+          <div
+            className="projects-intro reveal-step"
+            style={{ "--step": 1 } as CSSProperties}
+          >
             <p>
               A mix of Android apps and web tools, each built around the person
               using it.
