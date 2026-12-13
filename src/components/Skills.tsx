@@ -1,7 +1,6 @@
 import CursorGlow from "@/components/CursorGlow";
 import MaskText from "@/components/MaskText";
 import SkillsMarquee from "@/components/SkillsMarquee";
-import { type CSSProperties } from "react";
 import { skills } from "@/data/skills";
 
 const itemStart = (groupIndex: number) =>
@@ -20,12 +19,7 @@ export default function Skills() {
           <h2 className="skills-title">
             <MaskText text="Skills" />
           </h2>
-          <p
-            className="skills-head-copy reveal-step"
-            style={{ "--step": 1 } as CSSProperties}
-          >
-            The languages, frameworks, tools, and concepts I use in side projects.
-          </p>
+          <p>The languages, frameworks, tools, and concepts I use in side projects.</p>
         </div>
         <SkillsMarquee items={marqueeItems} />
         <dl className="skills-list">
