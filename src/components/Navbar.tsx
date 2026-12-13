@@ -160,11 +160,21 @@ export default function Navbar() {
 
   const toggleTheme = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage unavailable */
+    const commit = () => {
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* storage unavailable */
+      }
+    };
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!reduceMotion && document.startViewTransition) {
+      document.startViewTransition(commit);
+    } else {
+      commit();
     }
   };
 
