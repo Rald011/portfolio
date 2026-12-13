@@ -1772,6 +1772,33 @@ h1, h2, h3, p {
   background: var(--gh-level-0);
 }
 
+@keyframes githubDayIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Delays are capped at 400ms in the markup; backwards fill hides a cell until its turn. */
+.reveal.is-visible .github-day {
+  animation: githubDayIn 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .github-day {
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .github-day:hover,
+  .github-day:has(:focus-visible) {
+    transform: scale(1.35);
+  }
+}
+
 [data-theme="dark"] .github-day:not(.is-empty) {
   filter: brightness(0.82) saturate(0.9);
 }
@@ -2156,6 +2183,7 @@ h1, h2, h3, p {
   .mask-word-inner,
   .hero-lede-inner,
   .skill-item,
+  .github-day,
   .project-details-body {
     opacity: 1;
     transform: none !important;
