@@ -2207,7 +2207,10 @@ h1, h2, h3, p {
     scroll-behavior: auto !important;
   }
   .js .reveal,
-  .js .reveal.is-visible {
+  .js .reveal.is-visible,
+  .js .reveal-rise,
+  .js .reveal-fade,
+  .js .reveal-plain {
     opacity: 1;
     transform: none;
   }
