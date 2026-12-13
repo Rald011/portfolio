@@ -10,19 +10,19 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Reveal>
+      <Reveal variant="fade">
         <About />
       </Reveal>
-      <Reveal>
+      <Reveal variant="plain">
         <Projects />
       </Reveal>
-      <Reveal>
+      <Reveal variant="rise">
         <GithubActivity />
       </Reveal>
-      <Reveal>
+      <Reveal variant="rise">
         <Skills />
       </Reveal>
-      <Reveal>
+      <Reveal variant="rise">
         <Contact />
       </Reveal>
     </>

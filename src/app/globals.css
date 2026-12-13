@@ -136,6 +136,20 @@ h1, h2, h3, p {
   transform: translateY(0) scale(1);
 }
 
+.reveal-fade {
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js .reveal-fade,
+.js .reveal-fade.is-visible {
+  transform: none;
+}
+
+.js .reveal-plain {
+  opacity: 1;
+  transform: none;
+}
+
 :where(a, button):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

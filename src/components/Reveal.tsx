@@ -2,10 +2,13 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+type RevealVariant = "rise" | "fade" | "plain";
+
 type RevealProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
+  variant?: RevealVariant;
 };
 
 const callbacks = new Map<Element, () => void>();
@@ -31,7 +34,12 @@ const getObserver = () => {
   return sharedObserver;
 };
 
-export default function Reveal({ children, delay = 0, className }: RevealProps) {
+export default function Reveal({
+  children,
+  delay = 0,
+  className,
+  variant = "rise",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(
     () => typeof window !== "undefined" && !("IntersectionObserver" in window),
@@ -51,7 +59,12 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
     };
   }, []);
 
-  const classes = ["reveal", visible ? "is-visible" : "", className]
+  const classes = [
+    "reveal",
+    `reveal-${variant}`,
+    visible ? "is-visible" : "",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
