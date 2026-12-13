@@ -1,3 +1,4 @@
+import CountUp from "@/components/CountUp";
 import GithubGraphScroll from "@/components/GithubGraphScroll";
 import MaskText from "@/components/MaskText";
 import {
@@ -91,8 +92,8 @@ export default async function GithubActivity() {
           </h2>
           <div className="github-summary">
             <p className="github-total">
-              <strong>{totalContributions.toLocaleString("en-US")}</strong>{" "}
-              contributions in the last year
+              <CountUp value={totalContributions} /> contributions in the last
+              year
             </p>
             <a
               className="github-profile-link"
@@ -152,6 +153,7 @@ export default async function GithubActivity() {
                             gridRow: toDate(day.date).getUTCDay() + 1,
                             backgroundColor:
                               day.count === 0 ? undefined : day.color,
+                            animationDelay: `${Math.min(weekIndex * 8, 400)}ms`,
                           }}
                           title={dayTitle(day)}
                         />

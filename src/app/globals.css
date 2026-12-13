@@ -843,17 +843,36 @@ h1, h2, h3, p {
   animation: maskUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
 }
 
-[data-intro="1"] .hero-cta,
-[data-intro="1"] .hero-index {
+[data-intro="1"] .hero-cta {
+  animation: fadeUp 440ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+}
+
+[data-intro="1"] .hero-index-head {
+  animation: fadeUp 440ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+[data-intro="1"] .hero-index-list li {
   animation: fadeUp 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-[data-intro="1"] .hero-cta {
-  animation-delay: 440ms;
+[data-intro="1"] .hero-index-list li:nth-child(1) {
+  animation-delay: 540ms;
 }
 
-[data-intro="1"] .hero-index {
-  animation-delay: 500ms;
+[data-intro="1"] .hero-index-list li:nth-child(2) {
+  animation-delay: 600ms;
+}
+
+[data-intro="1"] .hero-index-list li:nth-child(3) {
+  animation-delay: 660ms;
+}
+
+[data-intro="1"] .hero-index-list li:nth-child(4) {
+  animation-delay: 720ms;
+}
+
+[data-intro="1"] .hero-index-list li:nth-child(5) {
+  animation-delay: 780ms;
 }
 
 .projects {
@@ -1772,6 +1791,33 @@ h1, h2, h3, p {
   background: var(--gh-level-0);
 }
 
+@keyframes githubDayIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Delays are capped at 400ms in the markup; backwards fill hides a cell until its turn. */
+.reveal.is-visible .github-day {
+  animation: githubDayIn 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .github-day {
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .github-day:hover,
+  .github-day:has(:focus-visible) {
+    transform: scale(1.35);
+  }
+}
+
 [data-theme="dark"] .github-day:not(.is-empty) {
   filter: brightness(0.82) saturate(0.9);
 }
@@ -2155,7 +2201,9 @@ h1, h2, h3, p {
   .hero-letter,
   .mask-word-inner,
   .hero-lede-inner,
+  .hero-index,
   .skill-item,
+  .github-day,
   .project-details-body {
     opacity: 1;
     transform: none !important;
