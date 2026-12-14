@@ -14,7 +14,7 @@ export const skills: SkillGroup[] = [
   },
   {
     group: "Tools",
-    items: ["Android", "Firebase", "Git", "GitHub"],
+    items: ["Android", "Firebase", "Git", "GitHub", "Node.js", "GitHub Actions"],
   },
   {
     group: "Concepts",
