@@ -31,7 +31,7 @@ export type Project = {
   features?: string[];
   images?: ProjectImage[];
   explodedView?: ProjectExplodedView;
-  bisayaDemo?: { code: string; output: string };
+  bisayaDemo?: { code: string; output: string; typingEffect?: boolean };
 };
 
 export const projects: Project[] = [
@@ -151,6 +151,7 @@ export const projects: Project[] = [
     bisayaDemo: {
       code: 'isulat("Maayong buntag, kalibutan!")',
       output: "Maayong buntag, kalibutan!",
+      typingEffect: true,
     },
     about: [
       "Bisaya-lang is a programming language whose keywords are Bisaya words: himo declares a variable, kung and kung dili make a decision, samtang loops, buhat defines a function, and ibalik returns a value.",
