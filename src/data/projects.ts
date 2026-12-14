@@ -31,6 +31,7 @@ export type Project = {
   features?: string[];
   images?: ProjectImage[];
   explodedView?: ProjectExplodedView;
+  bisayaDemo?: { code: string; output: string };
 };
 
 export const projects: Project[] = [
