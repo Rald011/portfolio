@@ -1145,7 +1145,12 @@ h1, h2, h3, p {
   z-index: 2;
   width: 2rem;
   pointer-events: none;
-  background: linear-gradient(to right, transparent, var(--bg) 85%);
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--bg) 50%, transparent) 50%,
+    var(--bg) 85%
+  );
 }
 
 .screenshot-carousel-controls {
