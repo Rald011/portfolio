@@ -1291,6 +1291,11 @@ h1, h2, h3, p {
   cursor: pointer;
 }
 
+.lightbox-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 .lightbox-content {
   display: grid;
   justify-items: center;
