@@ -240,9 +240,7 @@ function mapEvent(event: GithubEvent): GithubActivityItem | null {
   if (event.type === "PushEvent") {
     label = "Pushed commits";
   } else if (event.type === "PullRequestEvent") {
-    if (event.payload?.action === "opened") {
-      label = "Opened a pull request";
-    } else if (
+    if (
       event.payload?.action === "merged" ||
       (event.payload?.action === "closed" &&
         event.payload.pull_request?.merged)
