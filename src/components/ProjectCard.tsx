@@ -1,5 +1,6 @@
 import type { Project } from "@/data/projects";
 import ProjectDetails from "@/components/ProjectDetails";
+import ProjectExplodedView from "@/components/ProjectExplodedView";
 import ScreenshotCarousel from "@/components/ScreenshotCarousel";
 
 export default function ProjectCard({
@@ -19,6 +20,7 @@ export default function ProjectCard({
   images,
   about,
   features,
+  explodedView,
 }: Project) {
   const primaryHref = repo ?? demo;
   const detailFeatures =
@@ -97,6 +99,8 @@ export default function ProjectCard({
       {images && images.length > 0 && (
         <ScreenshotCarousel images={images} projectTitle={title} />
       )}
+
+      {explodedView && <ProjectExplodedView {...explodedView} />}
 
       {hasDetails && (
         <ProjectDetails about={about} features={detailFeatures} />

@@ -8,6 +8,11 @@ export type ProjectImage = {
   height: number;
 };
 
+export type ProjectExplodedView = {
+  caption?: string;
+  layers: [string, string, string, string];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -25,6 +30,7 @@ export type Project = {
   about?: string[];
   features?: string[];
   images?: ProjectImage[];
+  explodedView?: ProjectExplodedView;
 };
 
 export const projects: Project[] = [
