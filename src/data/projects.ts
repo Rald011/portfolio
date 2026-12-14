@@ -211,7 +211,7 @@ export const projects: Project[] = [
     images: [
       {
         src: "/images/campus-login.png",
-        alt: "The Connect login screen, with email and password fields and Log In and Create Account buttons",
+        alt: "The Connect login screen, with username, email, and password fields and Log In and Create Account buttons",
         caption: "Login",
         width: 1080,
         height: 2436,
