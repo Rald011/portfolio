@@ -46,6 +46,15 @@ export const projects: Project[] = [
     repo: "https://github.com/Rald011/Andam-Davao",
     paper: "/papers/Andam-Davao-Documentation.pdf",
     paperLabel: "Documentation (PDF)",
+    explodedView: {
+      caption: "How the app is layered",
+      layers: [
+        "App: Kotlin, Jetpack Compose",
+        "Auth: Firebase, email and Google",
+        "Data: Firestore, Realtime Database",
+        "Alerts: Firebase Cloud Messaging",
+      ],
+    },
     links: [
       {
         label: "Latest release",
