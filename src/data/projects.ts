@@ -31,6 +31,7 @@ export type Project = {
   features?: string[];
   images?: ProjectImage[];
   explodedView?: ProjectExplodedView;
+  bisayaDemo?: { code: string; output: string };
 };
 
 export const projects: Project[] = [
@@ -147,6 +148,10 @@ export const projects: Project[] = [
     stack: ["Python", "Pyodide", "pytest", "GitHub Pages"],
     repo: "https://github.com/Rald011/bisaya-lang",
     demo: "https://rald011.github.io/bisaya-lang/",
+    bisayaDemo: {
+      code: 'isulat("Maayong buntag, kalibutan!")',
+      output: "Maayong buntag, kalibutan!",
+    },
     about: [
       "Bisaya-lang is a programming language whose keywords are Bisaya words: himo declares a variable, kung and kung dili make a decision, samtang loops, buhat defines a function, and ibalik returns a value.",
       "I wrote the lexer, a recursive-descent parser, and a tree-walking interpreter in Python. It supports indentation-based blocks, functions, recursion, and error messages written in Bisaya. A pytest suite of 36 tests covers the three stages.",
