@@ -215,9 +215,11 @@ export default async function GithubActivity() {
                         {repo.language.name}
                       </span>
                     )}
-                    <span className="github-stars">
-                      <span aria-hidden="true">★</span> {repo.stars}
-                    </span>
+                    {repo.stars > 0 && (
+                      <span className="github-stars">
+                        <span aria-hidden="true">★</span> {repo.stars}
+                      </span>
+                    )}
                   </span>
                 </a>
               ))}
