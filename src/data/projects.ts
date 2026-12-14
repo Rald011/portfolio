@@ -20,6 +20,7 @@ export type Project = {
   repo?: string;
   demo?: string;
   paper?: string;
+  paperLabel?: string;
   links?: { label: string; href: string }[];
   about?: string[];
   features?: string[];
@@ -38,6 +39,7 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "OpenStreetMap", "Android"],
     repo: "https://github.com/Rald011/Andam-Davao",
     paper: "/papers/Andam-Davao-Documentation.pdf",
+    paperLabel: "Documentation (PDF)",
     links: [
       {
         label: "Latest release",
