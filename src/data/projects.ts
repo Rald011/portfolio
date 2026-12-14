@@ -8,6 +8,11 @@ export type ProjectImage = {
   height: number;
 };
 
+export type ProjectExplodedView = {
+  caption?: string;
+  layers: [string, string, string, string];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -25,6 +30,7 @@ export type Project = {
   about?: string[];
   features?: string[];
   images?: ProjectImage[];
+  explodedView?: ProjectExplodedView;
 };
 
 export const projects: Project[] = [
@@ -40,6 +46,15 @@ export const projects: Project[] = [
     repo: "https://github.com/Rald011/Andam-Davao",
     paper: "/papers/Andam-Davao-Documentation.pdf",
     paperLabel: "Documentation (PDF)",
+    explodedView: {
+      caption: "How the app is layered",
+      layers: [
+        "App: Kotlin, Jetpack Compose",
+        "Auth: Firebase, email and Google",
+        "Data: Firestore, Realtime Database",
+        "Alerts: Firebase Cloud Messaging",
+      ],
+    },
     links: [
       {
         label: "Latest release",
