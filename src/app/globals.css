@@ -756,6 +756,15 @@ h1, h2, h3, p {
   margin-top: clamp(1.75rem, 3vw, 2.25rem);
 }
 
+@media (max-width: 480px) {
+  .hero-cta {
+    column-gap: 0.75rem;
+  }
+  .hero-cta .btn {
+    padding-inline: 1rem;
+  }
+}
+
 .hero-link {
   display: inline-flex;
   align-items: center;
@@ -1495,7 +1504,7 @@ h1, h2, h3, p {
 }
 
 .exploded-view {
-  max-width: 520px;
+  max-width: 720px;
   margin: 0.25rem 0 0;
 }
 
