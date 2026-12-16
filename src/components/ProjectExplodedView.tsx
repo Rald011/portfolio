@@ -27,13 +27,13 @@ export default function ProjectExplodedView({
     const figure = figureRef.current;
     if (!figure) return;
 
-    setCollapsed(true);
-
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setCollapsed(false);
           observer.disconnect();
+        } else {
+          setCollapsed(true);
         }
       },
       { threshold: 0.35 },
