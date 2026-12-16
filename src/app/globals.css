@@ -2418,9 +2418,6 @@ h1, h2, h3, p {
   .skills-ticker {
     display: none;
   }
-  .exploded-view-layer {
-    transition: none;
-  }
   .exploded-view.is-collapsed .exploded-view-layer {
     transform: none;
     opacity: 1;
