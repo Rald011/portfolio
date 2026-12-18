@@ -52,7 +52,6 @@ export default function ProjectExplodedView({
         className="exploded-view-svg"
         viewBox="0 0 360 260"
         width="100%"
-        height="auto"
         role="img"
         aria-label={`Layers, top to bottom: ${layers.join(", ")}`}
       >
