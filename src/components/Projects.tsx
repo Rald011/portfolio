@@ -1,13 +1,11 @@
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
-import CursorGlow from "@/components/CursorGlow";
 import MaskText from "@/components/MaskText";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
     <section id="projects" className="section projects" tabIndex={-1}>
-      <CursorGlow />
       <div className="container">
         <div className="projects-head">
           <h2 className="projects-title">

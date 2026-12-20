@@ -1,26 +1,10 @@
-import { Fragment, type CSSProperties } from "react";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
-import CursorGlow from "@/components/CursorGlow";
 import Magnetic from "@/components/Magnetic";
 
-const title = "I build software for everyday use.";
-
 export default function Hero() {
-  let letterIndex = 0;
-  const titleLines = ["I build software", "for everyday use."].map((line) =>
-    line.split(" ").map((word) =>
-      word.split("").map((char) => {
-        const delay = 40 + letterIndex * 10;
-        letterIndex += 1;
-        return { char, delay };
-      }),
-    ),
-  );
-
   return (
     <section id="top" className="hero">
-      <CursorGlow />
       <div className="container">
         <div className="hero-meta">
           <div className="hero-meta-inner">
@@ -37,32 +21,10 @@ export default function Hero() {
 
         <div className="hero-main">
           <div className="hero-lead">
-            <h1 className="hero-title" aria-label={title}>
-              {titleLines.map((words, lineIndex) => (
-                <span className="hero-line" key={lineIndex} aria-hidden="true">
-                  {words.map((letters, wordIndex) => (
-                    <Fragment key={wordIndex}>
-                      <span className="hero-word">
-                        {letters.map((letter, letterIndex) => (
-                          <span className="hero-letter-mask" key={letterIndex}>
-                            <span
-                              className="hero-letter"
-                              style={
-                                {
-                                  "--d": `${letter.delay}ms`,
-                                } as CSSProperties
-                              }
-                            >
-                              {letter.char}
-                            </span>
-                          </span>
-                        ))}
-                      </span>
-                      {wordIndex < words.length - 1 ? " " : null}
-                    </Fragment>
-                  ))}
-                </span>
-              ))}
+            <h1 className="hero-title">
+              I build software
+              <br />
+              for everyday use.
             </h1>
             <p className="hero-lede">
               <span className="hero-lede-inner">
