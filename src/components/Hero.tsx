@@ -1,7 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
-import CursorGlow from "@/components/CursorGlow";
 import Magnetic from "@/components/Magnetic";
 
 const title = "I build software for everyday use.";
@@ -20,7 +19,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero">
-      <CursorGlow />
       <div className="container">
         <div className="hero-meta">
           <div className="hero-meta-inner">
