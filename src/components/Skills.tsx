@@ -1,13 +1,10 @@
 import MaskText from "@/components/MaskText";
-import SkillsMarquee from "@/components/SkillsMarquee";
 import { skills } from "@/data/skills";
 
 const itemStart = (groupIndex: number) =>
   skills
     .slice(0, groupIndex)
     .reduce((total, group) => total + group.items.length, 0);
-
-const marqueeItems = skills.flatMap((group) => group.items);
 
 export default function Skills() {
   return (
@@ -21,7 +18,6 @@ export default function Skills() {
             The languages, frameworks, tools, and concepts I use in side projects.
           </p>
         </div>
-        <SkillsMarquee items={marqueeItems} />
         <dl className="skills-list">
           {skills.map((group, groupIndex) => (
             <div key={group.group} className="skill-row">

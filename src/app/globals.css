@@ -1692,97 +1692,6 @@ h1, h2, h3, p {
   transition-delay: 80ms;
 }
 
-.skills-marquee {
-  margin-top: 1.75rem;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-.js .skills-marquee-track {
-  animation: marquee 34s linear infinite;
-}
-
-.skills-marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-.skills-marquee-track.is-paused {
-  animation-play-state: paused;
-}
-
-.marquee-toggle {
-  display: none;
-  margin: 0.6rem 0 0 auto;
-  padding: 0.2rem 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.78rem;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.js .marquee-toggle {
-  display: block;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .marquee-toggle:hover {
-    color: var(--accent);
-  }
-}
-
-.skills-marquee-item {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.85rem 0 0.85rem 1.4rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.skills-marquee-item::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  margin-left: 1.4rem;
-  background: var(--accent-2);
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .skills-marquee:hover .skills-marquee-track {
-    animation-play-state: paused;
-  }
-}
-
 .skills-list {
   margin: 0;
 }
@@ -2245,13 +2154,6 @@ h1, h2, h3, p {
   .project-details-toggle {
     min-height: 44px;
   }
-
-  .js .marquee-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 900px) {
@@ -2390,9 +2292,6 @@ h1, h2, h3, p {
   .project-details-toggle,
   .project-details-toggle:active {
     transform: none !important;
-  }
-  .skills-ticker {
-    display: none;
   }
   .exploded-view.is-collapsed .exploded-view-layer {
     transform: none;
