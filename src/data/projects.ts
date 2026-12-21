@@ -214,7 +214,7 @@ export const projects: Project[] = [
     category: "Social feed",
     year: "2026",
     description:
-      "An Android social feed app built with Java and Kotlin, with Firebase Authentication for email log-in and sign-up with a username and a Cloud Firestore feed for posts and likes.",
+      "An Android social feed app built with Java and Kotlin, with Firebase Authentication for email log-in and sign-up with a username and a Cloud Firestore feed for posts, likes and comments.",
     stack: [
       "Java",
       "Kotlin",
@@ -226,23 +226,44 @@ export const projects: Project[] = [
     repo: "https://github.com/Rald011/connectapp",
     features: [
       "Sign up with a username, email, and password, then log in with email using Firebase Authentication",
-      "Create posts in a Cloud Firestore feed, like and unlike them with counts, and delete your own posts with a long press",
+      "Create posts in a Cloud Firestore feed, like and unlike them, add comments with a comment count, and delete your own posts with a long press",
       "Firestore security rules only allow users to delete their own posts and likes",
       "GitHub Actions builds the APK",
-      "Comment, Share, and Trending are interface placeholders for now",
+      "Share and Trending are interface placeholders for now",
     ],
     images: [
       {
+        src: "/images/campus-splash.png",
+        alt: "The Connect splash screen, showing the app logo of a cross linked to four colored dots",
+        caption: "Splash screen",
+        width: 1080,
+        height: 2436,
+      },
+      {
         src: "/images/campus-login.png",
-        alt: "The Connect login screen, with username, email, and password fields and Log In and Create Account buttons",
+        alt: "The Connect login screen, with the app logo, username, email and password fields, and Log In and Create Account buttons",
         caption: "Login",
         width: 1080,
         height: 2436,
       },
       {
         src: "/images/campus-home.png",
-        alt: "The Connect home feed, with trending hashtags, posts with a Like action and placeholder Comment and Share labels, a create post button, and a bottom navigation bar",
+        alt: "The Connect home feed, with trending hashtags, posts with like and comment counts, a create post button and a bottom navigation bar",
         caption: "Home feed",
+        width: 1080,
+        height: 2436,
+      },
+      {
+        src: "/images/campus-new-post.png",
+        alt: "The new post dialog, with a text box, a 500 character counter, and Cancel and Post buttons",
+        caption: "New post",
+        width: 1080,
+        height: 2436,
+      },
+      {
+        src: "/images/campus-comments.png",
+        alt: "The comments sheet, listing three comments above a text box and a Send button",
+        caption: "Comments",
         width: 1080,
         height: 2436,
       },
