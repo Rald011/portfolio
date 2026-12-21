@@ -155,7 +155,7 @@ export const projects: Project[] = [
     },
     about: [
       "Bisaya-lang is a programming language whose keywords are Bisaya words: himo declares a variable, kung and kung dili make a decision, samtang loops, buhat defines a function, and ibalik returns a value.",
-      "I wrote the lexer, a recursive-descent parser, and a tree-walking interpreter in Python. It supports indentation-based blocks, functions, recursion, and error messages written in Bisaya. A pytest suite of 36 tests covers the three stages.",
+      "I wrote the lexer, a recursive-descent parser, and a tree-walking interpreter in Python. It supports indentation-based blocks, functions, recursion, and error messages written in Bisaya. A pytest suite of 60 tests covers the three stages.",
       "The playground runs the same Python interpreter in the browser with Pyodide, so there is no server. It is hosted for free on GitHub Pages.",
     ],
     features: [
