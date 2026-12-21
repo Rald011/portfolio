@@ -214,7 +214,7 @@ export const projects: Project[] = [
     category: "Social feed",
     year: "2026",
     description:
-      "An Android social feed app built with Java and Kotlin, with Firebase Authentication for email log-in and sign-up with a username and a Cloud Firestore feed for posts and likes.",
+      "An Android social feed app built with Java and Kotlin, with Firebase Authentication for email log-in and sign-up with a username and a Cloud Firestore feed for posts, likes and comments.",
     stack: [
       "Java",
       "Kotlin",
@@ -226,10 +226,10 @@ export const projects: Project[] = [
     repo: "https://github.com/Rald011/connectapp",
     features: [
       "Sign up with a username, email, and password, then log in with email using Firebase Authentication",
-      "Create posts in a Cloud Firestore feed, like and unlike them with counts, and delete your own posts with a long press",
+      "Create posts in a Cloud Firestore feed, like and unlike them, add comments with a comment count, and delete your own posts with a long press",
       "Firestore security rules only allow users to delete their own posts and likes",
       "GitHub Actions builds the APK",
-      "Comment, Share, and Trending are interface placeholders for now",
+      "Share and Trending are interface placeholders for now",
     ],
     images: [
       {
