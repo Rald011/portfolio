@@ -76,6 +76,17 @@ test("screenshot opens in a lightbox and Escape closes it", async ({
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
 
+  const closeButton = dialog.getByRole("button", {
+    name: "Close full-size screenshot",
+  });
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press("Tab");
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(closeButton).toBeFocused();
+
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
