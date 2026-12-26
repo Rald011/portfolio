@@ -282,10 +282,10 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Hand-written CSS"],
     repo: siteRepo,
     about: [
-      "I designed and built this portfolio as a frontend piece: an editorial layout, a small design system in CSS, and no UI framework.",
+      "I designed and built this portfolio as a frontend piece: a tile-and-dock layout, a small design system in hand-written CSS, and no UI framework.",
     ],
     features: [
-      "A design system in hand-written CSS: a sage and ink palette, Archivo and Source Serif type, hairline rules, and tight corners instead of a component library.",
+      "A design system in hand-written CSS: a light and dark indigo palette, Bricolage Grotesque headings with Figtree body text, hairline rules, and tight corners instead of a component library.",
       "Accessibility: a skip link, visible focus styles, reduced-motion support, enlarged touch targets on small screens, a focus-trapped mobile menu, and ARIA state on toggles.",
       "Performance: static pages, a small set of client components, self-hosted fonts through next/font, optimized WebP screenshots through next/image, and generated Open Graph images.",
     ],
