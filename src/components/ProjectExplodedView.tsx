@@ -67,7 +67,7 @@ export default function ProjectExplodedView({
               y={20 + index * PLATE_STEP}
               width="300"
               height={PLATE_HEIGHT}
-              rx="8"
+              rx="3"
             />
             <text
               className="exploded-view-label"
