@@ -1462,7 +1462,7 @@ h1, h2, h3 {
   left: 0;
   width: 5px;
   height: 5px;
-  background: var(--accent-2);
+  background: var(--muted);
 }
 
 .project-highlights {
@@ -1505,8 +1505,8 @@ h1, h2, h3 {
 }
 
 .exploded-view-layer:nth-child(2) .exploded-view-plate {
-  fill: color-mix(in srgb, var(--accent-2) 12%, transparent);
-  stroke: color-mix(in srgb, var(--accent-2) 55%, transparent);
+  fill: color-mix(in srgb, var(--text) 12%, transparent);
+  stroke: color-mix(in srgb, var(--text) 55%, transparent);
 }
 
 .exploded-view-layer:nth-child(3) .exploded-view-plate {
