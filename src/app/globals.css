@@ -1510,8 +1510,8 @@ h1, h2, h3 {
 }
 
 .exploded-view-layer:nth-child(3) .exploded-view-plate {
-  fill: color-mix(in srgb, var(--accent-3) 12%, transparent);
-  stroke: color-mix(in srgb, var(--accent-3) 55%, transparent);
+  fill: color-mix(in srgb, var(--accent-3) 18%, transparent);
+  stroke: color-mix(in srgb, color-mix(in srgb, var(--accent-3) 50%, var(--text)) 60%, transparent);
 }
 
 .exploded-view-layer:nth-child(4) .exploded-view-plate {
