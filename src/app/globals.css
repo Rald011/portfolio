@@ -1107,24 +1107,29 @@ h1, h2, h3 {
   position: relative;
   grid-column: 1 / -1;
   min-width: 0;
-  max-width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  max-width: 100%;
+  margin-inline: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-soft);
 }
 
 .screenshot-carousel.has-multiple::after {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 1rem;
+  top: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
   z-index: 2;
   width: 2rem;
+  border-radius: 0 16px 16px 0;
   pointer-events: none;
   background: linear-gradient(
     to right,
     transparent,
-    color-mix(in srgb, var(--bg) 50%, transparent) 50%,
-    var(--bg) 85%
+    color-mix(in srgb, var(--bg-soft) 50%, transparent) 50%,
+    var(--bg-soft) 85%
   );
 }
 
@@ -1166,13 +1171,13 @@ h1, h2, h3 {
   min-width: 0;
   max-width: 100%;
   margin-inline: 0;
-  padding: 0.25rem 1rem 0.75rem;
+  padding: 0.25rem 0.5rem 0.75rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1rem;
+  scroll-padding-inline: 0.5rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
@@ -1594,11 +1599,6 @@ h1, h2, h3 {
     padding-top: 0.3rem;
   }
 
-  .screenshot-carousel {
-    max-width: 100%;
-    margin-inline: 0;
-  }
-
   .screenshot-carousel-controls {
     display: flex;
   }
@@ -1612,10 +1612,6 @@ h1, h2, h3 {
 
   .screenshot-carousel-image {
     height: 320px;
-  }
-
-  .screenshot-carousel.has-multiple::after {
-    right: 0;
   }
 }
 
