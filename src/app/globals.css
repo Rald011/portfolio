@@ -637,31 +637,48 @@ h1, h2, h3 {
 }
 
 .hero-meta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.hero-meta-tile {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  line-height: 1.35;
+}
+
+.hero-meta-name {
+  font-weight: 600;
+  color: var(--text);
 }
 
 .hero-meta-right {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
 .hero-status {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 0.45rem;
   color: var(--text);
 }
 
 .hero-status-mark {
+  flex: 0 0 auto;
   width: 7px;
   height: 7px;
-  background: var(--accent);
+  margin-top: 0.35em;
+  background: var(--accent-2);
 }
 
 .hero-main {
@@ -742,54 +759,60 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
-.hero-index-head a {
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-  transition: color 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-index-head a:hover {
-    color: var(--accent);
-  }
-}
-
 .hero-index-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border);
+  border-top: 0;
 }
 
 .hero-index-list li {
-  border-bottom: 1px solid var(--border);
+  min-width: 0;
+  border-bottom: 0;
 }
 
 .hero-index-list a {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  transition: color 0.2s ease;
+  align-items: flex-start;
+  gap: 0.35rem;
+  height: 100%;
+  min-height: 5.25rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .hero-index-title {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .hero-index-category {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--muted);
-  text-align: right;
+  text-align: left;
+}
+
+.hero-index-all {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .hero-index-list a:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    transform: translateY(-2px);
+  }
+
   .hero-index-list a:hover .hero-index-title,
   .hero-index-list a:hover .hero-index-category {
     color: var(--accent);
@@ -838,6 +861,10 @@ h1, h2, h3 {
 
 [data-intro="1"] .hero-index-list li:nth-child(5) {
   animation-delay: 780ms;
+}
+
+[data-intro="1"] .hero-index-list li:nth-child(6) {
+  animation-delay: 840ms;
 }
 
 .projects {
@@ -2109,6 +2136,17 @@ h1, h2, h3 {
   }
 }
 
+@media (min-width: 901px) {
+  .hero-meta-inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .hero-index-list a {
+    min-height: 6rem;
+    padding: 0.95rem 1rem;
+  }
+}
+
 @media (max-width: 900px) {
   .nav-cta {
     display: none;
@@ -2149,23 +2187,8 @@ h1, h2, h3 {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
   }
-  .hero-meta-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-  }
-  .hero-meta-right {
-    gap: 0.75rem;
-  }
   .hero-title {
     font-size: clamp(2.4rem, 11vw, 3.4rem);
-  }
-  .hero-index-list a {
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-  .hero-index-category {
-    text-align: left;
   }
   .about-now {
     grid-template-columns: 1fr;
@@ -2203,6 +2226,8 @@ h1, h2, h3 {
   .mask-word-inner,
   .hero-lede-inner,
   .hero-index,
+  .hero-index-list a,
+  .hero-index-list a:hover,
   .skill-item,
   .github-day,
   .project-details-body {
