@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #e7ebe2;
-  --bg-soft: #f1f3ec;
-  --surface: rgba(243, 246, 238, 0.72);
-  --border: rgba(20, 33, 28, 0.16);
-  --text: #14211c;
-  --muted: #4f5f56;
-  --accent: #2537d8;
-  --accent-2: #0a7f68;
-  --accent-3: #b1832b;
-  --shadow: 0 24px 60px -32px rgba(20, 33, 28, 0.35);
-  --grid-line: rgba(20, 33, 28, 0.08);
-  --code-bg: #14211c;
-  --code-text: #dfe6d9;
+  --bg: #EEF0FF;
+  --bg-soft: #F8F9FF;
+  --surface: rgba(250, 250, 255, 0.72);
+  --border: rgba(24, 20, 46, 0.16);
+  --text: #18142E;
+  --muted: #55506E;
+  --accent: #4B36E8;
+  --accent-2: #FF7A3D;
+  --accent-3: #A9D8FF;
+  --shadow: 0 24px 60px -32px rgba(24, 20, 46, 0.35);
+  --grid-line: rgba(24, 20, 46, 0.08);
+  --code-bg: #18142E;
+  --code-text: #EEF0FF;
   --gh-cell: 11px;
   --gh-level-0: #e7ebe2;
   --gh-level-1: #9be9a8;
@@ -23,19 +23,19 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1714;
-  --bg-soft: #15211d;
-  --surface: rgba(22, 34, 29, 0.72);
-  --border: rgba(214, 226, 214, 0.16);
-  --text: #e6ece2;
-  --muted: #a3b2a8;
-  --accent: #8593ff;
-  --accent-2: #4fd1b4;
-  --accent-3: #e6c35b;
+  --bg: #110F1E;
+  --bg-soft: #1A1730;
+  --surface: rgba(26, 23, 48, 0.72);
+  --border: rgba(244, 241, 255, 0.16);
+  --text: #F4F1FF;
+  --muted: #A9A3C2;
+  --accent: #A797FF;
+  --accent-2: #FF9A63;
+  --accent-3: #79C7FF;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
-  --grid-line: rgba(214, 226, 214, 0.09);
-  --code-bg: #0b1210;
-  --code-text: #dfe6d9;
+  --grid-line: rgba(244, 241, 255, 0.09);
+  --code-bg: #0B0A14;
+  --code-text: #F4F1FF;
   --gh-level-0: #1c2823;
   --gh-level-1: #0e4429;
   --gh-level-2: #006d32;
@@ -56,25 +56,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans, "Archivo", "Helvetica Neue", Arial, sans-serif);
+  font-family: var(--font-sans, "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif);
   line-height: 1.6;
   transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-x: clip;
   position: relative;
   isolation: isolate;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 72px 72px;
 }
 
 a {
@@ -273,7 +261,7 @@ h1, h2, h3, p {
 
 .about-body p {
   max-width: 60ch;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1.05rem;
   line-height: 1.7;
   color: var(--muted);
@@ -694,7 +682,7 @@ h1, h2, h3, p {
   margin-top: clamp(1.5rem, 3vw, 2rem);
   padding-bottom: 0.12em;
   overflow: hidden;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   line-height: 1.65;
   color: var(--muted);
@@ -899,7 +887,7 @@ h1, h2, h3, p {
 
 .projects-intro p {
   max-width: 42ch;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--muted);
@@ -1075,7 +1063,7 @@ h1, h2, h3, p {
 .project-desc {
   max-width: 58ch;
   margin-top: 0.65rem;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
@@ -1411,7 +1399,7 @@ h1, h2, h3, p {
 }
 
 .project-details-about {
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--muted);
@@ -1643,7 +1631,7 @@ h1, h2, h3, p {
 
 .skills-head p {
   max-width: 42ch;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--muted);
@@ -1685,7 +1673,7 @@ h1, h2, h3, p {
 
 .skill-row dd {
   margin: 0;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
@@ -1734,13 +1722,13 @@ h1, h2, h3, p {
 }
 
 .github-total {
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1.05rem;
   color: var(--muted);
 }
 
 .github-total strong {
-  font-family: var(--font-sans, "Archivo", "Helvetica Neue", Arial, sans-serif);
+  font-family: var(--font-sans, "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);
@@ -1886,7 +1874,7 @@ h1, h2, h3, p {
 
 .github-empty {
   margin-top: 1.5rem;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   color: var(--muted);
 }
 
@@ -1944,7 +1932,7 @@ h1, h2, h3, p {
 .github-repo-desc {
   display: -webkit-box;
   overflow: hidden;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--muted);
@@ -2042,7 +2030,7 @@ h1, h2, h3, p {
 .contact p {
   max-width: 48ch;
   margin: 0.9rem 0 1.8rem;
-  font-family: var(--font-serif, "Source Serif 4", Georgia, serif);
+  font-family: var(--font-serif, "Figtree", "Helvetica Neue", Arial, sans-serif);
   font-size: 1.05rem;
   line-height: 1.6;
   color: var(--muted);
