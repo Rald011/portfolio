@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Archivo, Source_Serif_4 } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollEffects from "@/components/ScrollEffects";
 import { siteUrl } from "@/data/profile";
 
-const archivo = Archivo({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
+const figtree = Figtree({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
@@ -50,8 +50,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e7ebe2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1714" },
+    { media: "(prefers-color-scheme: light)", color: "#EEF0FF" },
+    { media: "(prefers-color-scheme: dark)", color: "#110F1E" },
   ],
 };
 
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${archivo.variable} ${sourceSerif.variable}`}
+      className={`${bricolage.variable} ${figtree.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
