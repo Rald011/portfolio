@@ -256,7 +256,7 @@ h1, h2, h3 {
 }
 
 .about-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -1643,7 +1643,7 @@ h1, h2, h3 {
 }
 
 .skills-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -1725,7 +1725,7 @@ h1, h2, h3 {
 }
 
 .github-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
