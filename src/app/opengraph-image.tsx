@@ -14,8 +14,8 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "#0f1714",
-          color: "#e6ece2",
+          background: "#110F1E",
+          color: "#F4F1FF",
           padding: "80px",
         }}
       >
@@ -23,7 +23,7 @@ export default function Image() {
           style={{
             width: 96,
             height: 6,
-            background: "#4fd1b4",
+            background: "#FF9A63",
             marginBottom: 40,
           }}
         />
@@ -45,7 +45,7 @@ export default function Image() {
             maxWidth: 900,
             fontSize: 38,
             lineHeight: 1.3,
-            color: "#a3b2a8",
+            color: "#A9A3C2",
           }}
         >
           Information Technology student and developer
@@ -55,9 +55,9 @@ export default function Image() {
             display: "flex",
             marginTop: 48,
             paddingTop: 28,
-            borderTop: "1px solid rgba(230, 236, 226, 0.18)",
+            borderTop: "1px solid rgba(244, 241, 255, 0.18)",
             fontSize: 26,
-            color: "#a3b2a8",
+            color: "#A9A3C2",
           }}
         >
           Davao City, Philippines

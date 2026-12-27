@@ -8,10 +8,12 @@ export default function Hero() {
       <div className="container">
         <div className="hero-meta">
           <div className="hero-meta-inner">
-            <span>{profile.name}, Information Technology student</span>
+            <span className="hero-meta-tile hero-meta-name">
+              {profile.name}, Information Technology student
+            </span>
             <span className="hero-meta-right">
-              <span>{profile.city}</span>
-              <span className="hero-status">
+              <span className="hero-meta-tile">{profile.city}</span>
+              <span className="hero-meta-tile hero-status">
                 <span className="hero-status-mark" aria-hidden="true" />
                 {profile.availability}
               </span>
@@ -61,7 +63,6 @@ export default function Hero() {
           <aside className="hero-index" aria-label="Selected work">
             <div className="hero-index-head">
               <span>Selected work</span>
-              <a href="#projects">View all</a>
             </div>
             <ul className="hero-index-list">
               {projects.map((project) => (
@@ -74,6 +75,11 @@ export default function Hero() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="#projects" className="hero-index-all">
+                  <span className="hero-index-title">View all</span>
+                </a>
+              </li>
             </ul>
           </aside>
         </div>
