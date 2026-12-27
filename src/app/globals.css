@@ -187,7 +187,7 @@ h1, h2, h3 {
 }
 
 .section {
-  padding: 5.5rem 0;
+  padding: 7rem 0;
 }
 
 .mask-word {
@@ -2203,7 +2203,7 @@ h1, h2, h3 {
 
 @media (max-width: 640px) {
   .section {
-    padding: 4rem 0;
+    padding: 4.5rem 0;
   }
   .github {
     padding-top: 2.5rem;
