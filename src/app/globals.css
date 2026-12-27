@@ -1119,6 +1119,7 @@ h1, h2, h3 {
   border-radius: 20px;
   background: var(--bg-soft);
   box-shadow: var(--shadow);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .screenshot-carousel.has-multiple::after {
@@ -1235,11 +1236,6 @@ h1, h2, h3 {
 
 .js .reveal:not(.is-visible) .screenshot-carousel {
   transform: scale(0.96);
-}
-
-.js .reveal.is-visible .screenshot-carousel {
-  transform: none;
-  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .screenshot-carousel-item figcaption {
