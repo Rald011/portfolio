@@ -1118,6 +1118,7 @@ h1, h2, h3 {
   border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--bg-soft);
+  box-shadow: var(--shadow);
 }
 
 .screenshot-carousel.has-multiple::after {
